@@ -1,0 +1,3264 @@
+{
+ "addresses": [
+  {
+   "id": "addr_home",
+   "addressLine": "12, 4th Cross, Mathikere, Bengaluru 560054 (demo)",
+   "phoneNumber": "98XXXXXX01",
+   "addressCategory": "Home",
+   "addressTag": "Home"
+  },
+  {
+   "id": "addr_hostel",
+   "addressLine": "MSR Nagar, Bengaluru 560054 (demo)",
+   "phoneNumber": "98XXXXXX01",
+   "addressCategory": "Other",
+   "addressTag": "Hostel"
+  }
+ ],
+ "products": [
+  {
+   "productId": "P0001",
+   "parentProductId": "P0001",
+   "displayName": "Tata Sampann Toor Dal",
+   "brand": "Tata Sampann",
+   "category": "dals",
+   "tags": "arhar tur pigeon pea",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00011",
+     "skuId": "SKU00011",
+     "quantityDescription": "500 g",
+     "displayName": "Tata Sampann Toor Dal",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 105,
+      "offerPrice": 92
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00012",
+     "skuId": "SKU00012",
+     "quantityDescription": "1 kg",
+     "displayName": "Tata Sampann Toor Dal",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 205,
+      "offerPrice": 179
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0002",
+   "parentProductId": "P0002",
+   "displayName": "Fresho Organic Toor Dal",
+   "brand": "Fresho Organic",
+   "category": "dals",
+   "tags": "arhar tur pigeon pea organic",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00021",
+     "skuId": "SKU00021",
+     "quantityDescription": "1 kg",
+     "displayName": "Fresho Organic Toor Dal",
+     "brandName": "Fresho Organic",
+     "price": {
+      "mrp": 240,
+      "offerPrice": 215
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0003",
+   "parentProductId": "P0003",
+   "displayName": "Tata Sampann Moong Dal",
+   "brand": "Tata Sampann",
+   "category": "dals",
+   "tags": "yellow mung split",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00031",
+     "skuId": "SKU00031",
+     "quantityDescription": "500 g",
+     "displayName": "Tata Sampann Moong Dal",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 98,
+      "offerPrice": 86
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00032",
+     "skuId": "SKU00032",
+     "quantityDescription": "1 kg",
+     "displayName": "Tata Sampann Moong Dal",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 190,
+      "offerPrice": 166
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0004",
+   "parentProductId": "P0004",
+   "displayName": "Tata Sampann Chana Dal",
+   "brand": "Tata Sampann",
+   "category": "dals",
+   "tags": "bengal gram split",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00041",
+     "skuId": "SKU00041",
+     "quantityDescription": "500 g",
+     "displayName": "Tata Sampann Chana Dal",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 70,
+      "offerPrice": 62
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00042",
+     "skuId": "SKU00042",
+     "quantityDescription": "1 kg",
+     "displayName": "Tata Sampann Chana Dal",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 135,
+      "offerPrice": 118
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0005",
+   "parentProductId": "P0005",
+   "displayName": "Fresho Masoor Dal",
+   "brand": "Fresho",
+   "category": "dals",
+   "tags": "red lentil",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00051",
+     "skuId": "SKU00051",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Masoor Dal",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 80,
+      "offerPrice": 69
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0006",
+   "parentProductId": "P0006",
+   "displayName": "Fresho Urad Dal",
+   "brand": "Fresho",
+   "category": "dals",
+   "tags": "black gram split white",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00061",
+     "skuId": "SKU00061",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Urad Dal",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 84
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0007",
+   "parentProductId": "P0007",
+   "displayName": "Fresho Whole Moong",
+   "brand": "Fresho",
+   "category": "dals",
+   "tags": "green gram sabut",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00071",
+     "skuId": "SKU00071",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Whole Moong",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 90,
+      "offerPrice": 79
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0008",
+   "parentProductId": "P0008",
+   "displayName": "Fresho Kabuli Chana",
+   "brand": "Fresho",
+   "category": "dals",
+   "tags": "chickpeas chole white",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00081",
+     "skuId": "SKU00081",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Kabuli Chana",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 85
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0009",
+   "parentProductId": "P0009",
+   "displayName": "Fresho Kala Chana",
+   "brand": "Fresho",
+   "category": "dals",
+   "tags": "black chickpeas bengal gram whole",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00091",
+     "skuId": "SKU00091",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Kala Chana",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 70,
+      "offerPrice": 61
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0010",
+   "parentProductId": "P0010",
+   "displayName": "Fresho Rajma Chitra",
+   "brand": "Fresho",
+   "category": "dals",
+   "tags": "kidney beans",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00101",
+     "skuId": "SKU00101",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Rajma Chitra",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 110,
+      "offerPrice": 96
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0011",
+   "parentProductId": "P0011",
+   "displayName": "India Gate Sona Masoori Rice",
+   "brand": "India Gate",
+   "category": "rice",
+   "tags": "white rice raw",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00111",
+     "skuId": "SKU00111",
+     "quantityDescription": "1 kg",
+     "displayName": "India Gate Sona Masoori Rice",
+     "brandName": "India Gate",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 82
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    },
+    {
+     "spinId": "SPIN00112",
+     "skuId": "SKU00112",
+     "quantityDescription": "5 kg",
+     "displayName": "India Gate Sona Masoori Rice",
+     "brandName": "India Gate",
+     "price": {
+      "mrp": 450,
+      "offerPrice": 389
+     },
+     "isInStockAndAvailable": true,
+     "grams": 5000
+    }
+   ]
+  },
+  {
+   "productId": "P0012",
+   "parentProductId": "P0012",
+   "displayName": "Daawat Brown Rice",
+   "brand": "Daawat",
+   "category": "rice",
+   "tags": "unpolished",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00121",
+     "skuId": "SKU00121",
+     "quantityDescription": "1 kg",
+     "displayName": "Daawat Brown Rice",
+     "brandName": "Daawat",
+     "price": {
+      "mrp": 175,
+      "offerPrice": 149
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0013",
+   "parentProductId": "P0013",
+   "displayName": "India Gate Basmati Rice",
+   "brand": "India Gate",
+   "category": "rice",
+   "tags": "long grain",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00131",
+     "skuId": "SKU00131",
+     "quantityDescription": "1 kg",
+     "displayName": "India Gate Basmati Rice",
+     "brandName": "India Gate",
+     "price": {
+      "mrp": 210,
+      "offerPrice": 179
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0014",
+   "parentProductId": "P0014",
+   "displayName": "Fresho Poha Medium",
+   "brand": "Fresho",
+   "category": "rice",
+   "tags": "flattened rice aval beaten",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00141",
+     "skuId": "SKU00141",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Poha Medium",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 50,
+      "offerPrice": 42
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0015",
+   "parentProductId": "P0015",
+   "displayName": "Aashirvaad Whole Wheat Atta",
+   "brand": "Aashirvaad",
+   "category": "flour",
+   "tags": "chapati flour wheat",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00151",
+     "skuId": "SKU00151",
+     "quantityDescription": "1 kg",
+     "displayName": "Aashirvaad Whole Wheat Atta",
+     "brandName": "Aashirvaad",
+     "price": {
+      "mrp": 70,
+      "offerPrice": 62
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    },
+    {
+     "spinId": "SPIN00152",
+     "skuId": "SKU00152",
+     "quantityDescription": "5 kg",
+     "displayName": "Aashirvaad Whole Wheat Atta",
+     "brandName": "Aashirvaad",
+     "price": {
+      "mrp": 320,
+      "offerPrice": 279
+     },
+     "isInStockAndAvailable": true,
+     "grams": 5000
+    }
+   ]
+  },
+  {
+   "productId": "P0016",
+   "parentProductId": "P0016",
+   "displayName": "Aashirvaad Multigrain Atta",
+   "brand": "Aashirvaad",
+   "category": "flour",
+   "tags": "high fibre wheat",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00161",
+     "skuId": "SKU00161",
+     "quantityDescription": "1 kg",
+     "displayName": "Aashirvaad Multigrain Atta",
+     "brandName": "Aashirvaad",
+     "price": {
+      "mrp": 92,
+      "offerPrice": 82
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0017",
+   "parentProductId": "P0017",
+   "displayName": "Fresho Maida",
+   "brand": "Fresho",
+   "category": "flour",
+   "tags": "refined flour all purpose",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00171",
+     "skuId": "SKU00171",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Maida",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 35,
+      "offerPrice": 30
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0018",
+   "parentProductId": "P0018",
+   "displayName": "Tata Sampann Besan",
+   "brand": "Tata Sampann",
+   "category": "flour",
+   "tags": "gram flour chickpea",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00181",
+     "skuId": "SKU00181",
+     "quantityDescription": "500 g",
+     "displayName": "Tata Sampann Besan",
+     "brandName": "Tata Sampann",
+     "price": {
+      "mrp": 75,
+      "offerPrice": 66
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0019",
+   "parentProductId": "P0019",
+   "displayName": "Fresho Bombay Rava",
+   "brand": "Fresho",
+   "category": "flour",
+   "tags": "sooji semolina suji",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00191",
+     "skuId": "SKU00191",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Bombay Rava",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 45,
+      "offerPrice": 38
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0020",
+   "parentProductId": "P0020",
+   "displayName": "24 Mantra Organic Ragi Flour",
+   "brand": "24 Mantra Organic",
+   "category": "millets",
+   "tags": "finger millet nachni",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00201",
+     "skuId": "SKU00201",
+     "quantityDescription": "500 g",
+     "displayName": "24 Mantra Organic Ragi Flour",
+     "brandName": "24 Mantra Organic",
+     "price": {
+      "mrp": 70,
+      "offerPrice": 61
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0021",
+   "parentProductId": "P0021",
+   "displayName": "Fresho Ragi Whole",
+   "brand": "Fresho",
+   "category": "millets",
+   "tags": "finger millet",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00211",
+     "skuId": "SKU00211",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Ragi Whole",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 55,
+      "offerPrice": 48
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0022",
+   "parentProductId": "P0022",
+   "displayName": "Fresho Jowar Flour",
+   "brand": "Fresho",
+   "category": "millets",
+   "tags": "sorghum",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00221",
+     "skuId": "SKU00221",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Jowar Flour",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 52
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0023",
+   "parentProductId": "P0023",
+   "displayName": "Fresho Foxtail Millet",
+   "brand": "Fresho",
+   "category": "millets",
+   "tags": "navane kangni",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00231",
+     "skuId": "SKU00231",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Foxtail Millet",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 85,
+      "offerPrice": 74
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0024",
+   "parentProductId": "P0024",
+   "displayName": "Fresho Little Millet",
+   "brand": "Fresho",
+   "category": "millets",
+   "tags": "samai sama",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00241",
+     "skuId": "SKU00241",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Little Millet",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 82
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0025",
+   "parentProductId": "P0025",
+   "displayName": "Fresho Broken Wheat Dalia",
+   "brand": "Fresho",
+   "category": "flour",
+   "tags": "bulgur daliya",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00251",
+     "skuId": "SKU00251",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Broken Wheat Dalia",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 50,
+      "offerPrice": 44
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0026",
+   "parentProductId": "P0026",
+   "displayName": "Quaker Rolled Oats",
+   "brand": "Quaker",
+   "category": "breakfast",
+   "tags": "oats oatmeal",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00261",
+     "skuId": "SKU00261",
+     "quantityDescription": "500 g",
+     "displayName": "Quaker Rolled Oats",
+     "brandName": "Quaker",
+     "price": {
+      "mrp": 115,
+      "offerPrice": 99
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00262",
+     "skuId": "SKU00262",
+     "quantityDescription": "1 kg",
+     "displayName": "Quaker Rolled Oats",
+     "brandName": "Quaker",
+     "price": {
+      "mrp": 215,
+      "offerPrice": 189
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0027",
+   "parentProductId": "P0027",
+   "displayName": "True Elements Quinoa",
+   "brand": "True Elements",
+   "category": "millets",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00271",
+     "skuId": "SKU00271",
+     "quantityDescription": "500 g",
+     "displayName": "True Elements Quinoa",
+     "brandName": "True Elements",
+     "price": {
+      "mrp": 260,
+      "offerPrice": 219
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0028",
+   "parentProductId": "P0028",
+   "displayName": "Modern Whole Wheat Bread",
+   "brand": "Modern",
+   "category": "bakery",
+   "tags": "brown bread",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00281",
+     "skuId": "SKU00281",
+     "quantityDescription": "400 g",
+     "displayName": "Modern Whole Wheat Bread",
+     "brandName": "Modern",
+     "price": {
+      "mrp": 55,
+      "offerPrice": 52
+     },
+     "isInStockAndAvailable": true,
+     "grams": 400
+    }
+   ]
+  },
+  {
+   "productId": "P0029",
+   "parentProductId": "P0029",
+   "displayName": "Modern White Sandwich Bread",
+   "brand": "Modern",
+   "category": "bakery",
+   "tags": "bread",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00291",
+     "skuId": "SKU00291",
+     "quantityDescription": "400 g",
+     "displayName": "Modern White Sandwich Bread",
+     "brandName": "Modern",
+     "price": {
+      "mrp": 45,
+      "offerPrice": 42
+     },
+     "isInStockAndAvailable": true,
+     "grams": 400
+    }
+   ]
+  },
+  {
+   "productId": "P0030",
+   "parentProductId": "P0030",
+   "displayName": "Nandini Toned Milk",
+   "brand": "Nandini",
+   "category": "dairy",
+   "tags": "milk low fat",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00301",
+     "skuId": "SKU00301",
+     "quantityDescription": "500 ml",
+     "displayName": "Nandini Toned Milk",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 27,
+      "offerPrice": 27
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00302",
+     "skuId": "SKU00302",
+     "quantityDescription": "1 L",
+     "displayName": "Nandini Toned Milk",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 54,
+      "offerPrice": 54
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0031",
+   "parentProductId": "P0031",
+   "displayName": "Nandini Full Cream Milk",
+   "brand": "Nandini",
+   "category": "dairy",
+   "tags": "milk whole",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00311",
+     "skuId": "SKU00311",
+     "quantityDescription": "500 ml",
+     "displayName": "Nandini Full Cream Milk",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 33,
+      "offerPrice": 33
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0032",
+   "parentProductId": "P0032",
+   "displayName": "Nandini Fresh Curd",
+   "brand": "Nandini",
+   "category": "dairy",
+   "tags": "dahi yogurt",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00321",
+     "skuId": "SKU00321",
+     "quantityDescription": "500 g",
+     "displayName": "Nandini Fresh Curd",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 32,
+      "offerPrice": 32
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00322",
+     "skuId": "SKU00322",
+     "quantityDescription": "1 kg",
+     "displayName": "Nandini Fresh Curd",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 62,
+      "offerPrice": 62
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0033",
+   "parentProductId": "P0033",
+   "displayName": "Epigamia Low Fat Greek Yogurt",
+   "brand": "Epigamia",
+   "category": "dairy",
+   "tags": "curd dahi unsweetened plain",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00331",
+     "skuId": "SKU00331",
+     "quantityDescription": "400 g",
+     "displayName": "Epigamia Low Fat Greek Yogurt",
+     "brandName": "Epigamia",
+     "price": {
+      "mrp": 140,
+      "offerPrice": 125
+     },
+     "isInStockAndAvailable": true,
+     "grams": 400
+    }
+   ]
+  },
+  {
+   "productId": "P0034",
+   "parentProductId": "P0034",
+   "displayName": "Milky Mist Fresh Paneer",
+   "brand": "Milky Mist",
+   "category": "dairy",
+   "tags": "cottage cheese",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00341",
+     "skuId": "SKU00341",
+     "quantityDescription": "200 g",
+     "displayName": "Milky Mist Fresh Paneer",
+     "brandName": "Milky Mist",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 89
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    },
+    {
+     "spinId": "SPIN00342",
+     "skuId": "SKU00342",
+     "quantityDescription": "500 g",
+     "displayName": "Milky Mist Fresh Paneer",
+     "brandName": "Milky Mist",
+     "price": {
+      "mrp": 230,
+      "offerPrice": 209
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0035",
+   "parentProductId": "P0035",
+   "displayName": "Milky Mist Low Fat Paneer",
+   "brand": "Milky Mist",
+   "category": "dairy",
+   "tags": "cottage cheese light",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00351",
+     "skuId": "SKU00351",
+     "quantityDescription": "200 g",
+     "displayName": "Milky Mist Low Fat Paneer",
+     "brandName": "Milky Mist",
+     "price": {
+      "mrp": 110,
+      "offerPrice": 99
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0036",
+   "parentProductId": "P0036",
+   "displayName": "Nandini Ghee",
+   "brand": "Nandini",
+   "category": "dairy",
+   "tags": "clarified butter",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00361",
+     "skuId": "SKU00361",
+     "quantityDescription": "200 ml",
+     "displayName": "Nandini Ghee",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 145,
+      "offerPrice": 140
+     },
+     "isInStockAndAvailable": true,
+     "grams": 180
+    },
+    {
+     "spinId": "SPIN00362",
+     "skuId": "SKU00362",
+     "quantityDescription": "500 ml",
+     "displayName": "Nandini Ghee",
+     "brandName": "Nandini",
+     "price": {
+      "mrp": 330,
+      "offerPrice": 315
+     },
+     "isInStockAndAvailable": true,
+     "grams": 455
+    }
+   ]
+  },
+  {
+   "productId": "P0037",
+   "parentProductId": "P0037",
+   "displayName": "Amul Butter Salted",
+   "brand": "Amul",
+   "category": "dairy",
+   "tags": "butter",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00371",
+     "skuId": "SKU00371",
+     "quantityDescription": "100 g",
+     "displayName": "Amul Butter Salted",
+     "brandName": "Amul",
+     "price": {
+      "mrp": 58,
+      "offerPrice": 58
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0038",
+   "parentProductId": "P0038",
+   "displayName": "Amul Cheese Slices",
+   "brand": "Amul",
+   "category": "dairy",
+   "tags": "cheese",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00381",
+     "skuId": "SKU00381",
+     "quantityDescription": "200 g",
+     "displayName": "Amul Cheese Slices",
+     "brandName": "Amul",
+     "price": {
+      "mrp": 150,
+      "offerPrice": 140
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0039",
+   "parentProductId": "P0039",
+   "displayName": "Fresho Farm Eggs",
+   "brand": "Fresho",
+   "category": "eggs",
+   "tags": "egg white brown",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00391",
+     "skuId": "SKU00391",
+     "quantityDescription": "6 pcs",
+     "displayName": "Fresho Farm Eggs",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 54,
+      "offerPrice": 48
+     },
+     "isInStockAndAvailable": true,
+     "grams": 300
+    },
+    {
+     "spinId": "SPIN00392",
+     "skuId": "SKU00392",
+     "quantityDescription": "12 pcs",
+     "displayName": "Fresho Farm Eggs",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 102,
+      "offerPrice": 92
+     },
+     "isInStockAndAvailable": true,
+     "grams": 600
+    }
+   ]
+  },
+  {
+   "productId": "P0040",
+   "parentProductId": "P0040",
+   "displayName": "Urban Platter Tofu",
+   "brand": "Urban Platter",
+   "category": "dairy",
+   "tags": "soya paneer",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00401",
+     "skuId": "SKU00401",
+     "quantityDescription": "200 g",
+     "displayName": "Urban Platter Tofu",
+     "brandName": "Urban Platter",
+     "price": {
+      "mrp": 99,
+      "offerPrice": 89
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0041",
+   "parentProductId": "P0041",
+   "displayName": "Fresho Onion",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "pyaz",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00411",
+     "skuId": "SKU00411",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Onion",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 32,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00412",
+     "skuId": "SKU00412",
+     "quantityDescription": "1 kg",
+     "displayName": "Fresho Onion",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 62,
+      "offerPrice": 48
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0042",
+   "parentProductId": "P0042",
+   "displayName": "Fresho Tomato Hybrid",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "tamatar tomato",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00421",
+     "skuId": "SKU00421",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Tomato Hybrid",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 24
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    },
+    {
+     "spinId": "SPIN00422",
+     "skuId": "SKU00422",
+     "quantityDescription": "1 kg",
+     "displayName": "Fresho Tomato Hybrid",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 58,
+      "offerPrice": 46
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0043",
+   "parentProductId": "P0043",
+   "displayName": "Fresho Potato",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "aloo",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00431",
+     "skuId": "SKU00431",
+     "quantityDescription": "1 kg",
+     "displayName": "Fresho Potato",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 45,
+      "offerPrice": 38
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0044",
+   "parentProductId": "P0044",
+   "displayName": "Fresho Sweet Potato",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "shakarkandi",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00441",
+     "skuId": "SKU00441",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Sweet Potato",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 45,
+      "offerPrice": 38
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0045",
+   "parentProductId": "P0045",
+   "displayName": "Fresho Spinach",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "palak leafy greens",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00451",
+     "skuId": "SKU00451",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Spinach",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 24
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0046",
+   "parentProductId": "P0046",
+   "displayName": "Fresho Methi Leaves",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "fenugreek leafy greens",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00461",
+     "skuId": "SKU00461",
+     "quantityDescription": "1 bunch",
+     "displayName": "Fresho Methi Leaves",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 20,
+      "offerPrice": 16
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0047",
+   "parentProductId": "P0047",
+   "displayName": "Fresho Coriander Leaves",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "dhania cilantro",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00471",
+     "skuId": "SKU00471",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Coriander Leaves",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 15,
+      "offerPrice": 12
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0048",
+   "parentProductId": "P0048",
+   "displayName": "Fresho Curry Leaves",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "kadi patta",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00481",
+     "skuId": "SKU00481",
+     "quantityDescription": "50 g",
+     "displayName": "Fresho Curry Leaves",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 10,
+      "offerPrice": 8
+     },
+     "isInStockAndAvailable": true,
+     "grams": 50
+    }
+   ]
+  },
+  {
+   "productId": "P0049",
+   "parentProductId": "P0049",
+   "displayName": "Fresho Mint Leaves",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "pudina",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00491",
+     "skuId": "SKU00491",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Mint Leaves",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 15,
+      "offerPrice": 12
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0050",
+   "parentProductId": "P0050",
+   "displayName": "Fresho Green Chilli",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "hari mirch chillies",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00501",
+     "skuId": "SKU00501",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Green Chilli",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 12,
+      "offerPrice": 10
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0051",
+   "parentProductId": "P0051",
+   "displayName": "Fresho Ginger",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "adrak",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00511",
+     "skuId": "SKU00511",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Ginger",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 22,
+      "offerPrice": 18
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0052",
+   "parentProductId": "P0052",
+   "displayName": "Fresho Garlic",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "lahsun",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00521",
+     "skuId": "SKU00521",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Garlic",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0053",
+   "parentProductId": "P0053",
+   "displayName": "Fresho Carrot Orange",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "gajar carrot",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00531",
+     "skuId": "SKU00531",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Carrot Orange",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 40,
+      "offerPrice": 33
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0054",
+   "parentProductId": "P0054",
+   "displayName": "Fresho Beans French",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "green beans",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00541",
+     "skuId": "SKU00541",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Beans French",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0055",
+   "parentProductId": "P0055",
+   "displayName": "Fresho Cabbage",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "patta gobi",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00551",
+     "skuId": "SKU00551",
+     "quantityDescription": "1 pc",
+     "displayName": "Fresho Cabbage",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 35,
+      "offerPrice": 29
+     },
+     "isInStockAndAvailable": true,
+     "grams": 600
+    }
+   ]
+  },
+  {
+   "productId": "P0056",
+   "parentProductId": "P0056",
+   "displayName": "Fresho Cauliflower",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "gobi phool",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00561",
+     "skuId": "SKU00561",
+     "quantityDescription": "1 pc",
+     "displayName": "Fresho Cauliflower",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 40,
+      "offerPrice": 34
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0057",
+   "parentProductId": "P0057",
+   "displayName": "Fresho Broccoli",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00571",
+     "skuId": "SKU00571",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Broccoli",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 49
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0058",
+   "parentProductId": "P0058",
+   "displayName": "Fresho Capsicum Green",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "shimla mirch bell pepper",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00581",
+     "skuId": "SKU00581",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Capsicum Green",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0059",
+   "parentProductId": "P0059",
+   "displayName": "Fresho Bottle Gourd",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "lauki doodhi",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00591",
+     "skuId": "SKU00591",
+     "quantityDescription": "1 pc",
+     "displayName": "Fresho Bottle Gourd",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 35,
+      "offerPrice": 29
+     },
+     "isInStockAndAvailable": true,
+     "grams": 700
+    }
+   ]
+  },
+  {
+   "productId": "P0060",
+   "parentProductId": "P0060",
+   "displayName": "Fresho Ridge Gourd",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "turai heerekai",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00601",
+     "skuId": "SKU00601",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Ridge Gourd",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 40,
+      "offerPrice": 33
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0061",
+   "parentProductId": "P0061",
+   "displayName": "Fresho Bhindi",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "okra ladies finger",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00611",
+     "skuId": "SKU00611",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Bhindi",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 25,
+      "offerPrice": 21
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0062",
+   "parentProductId": "P0062",
+   "displayName": "Fresho Brinjal Purple",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "baingan eggplant",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00621",
+     "skuId": "SKU00621",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Brinjal Purple",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 35,
+      "offerPrice": 29
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0063",
+   "parentProductId": "P0063",
+   "displayName": "Fresho Cucumber",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "kheera",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00631",
+     "skuId": "SKU00631",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Cucumber",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 24
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0064",
+   "parentProductId": "P0064",
+   "displayName": "Fresho Beetroot",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "chukandar",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00641",
+     "skuId": "SKU00641",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Beetroot",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 35,
+      "offerPrice": 29
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0065",
+   "parentProductId": "P0065",
+   "displayName": "Fresho Green Peas",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "matar fresh",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00651",
+     "skuId": "SKU00651",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Green Peas",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 40,
+      "offerPrice": 34
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0066",
+   "parentProductId": "P0066",
+   "displayName": "Safal Frozen Green Peas",
+   "brand": "Safal",
+   "category": "frozen",
+   "tags": "matar peas",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00661",
+     "skuId": "SKU00661",
+     "quantityDescription": "500 g",
+     "displayName": "Safal Frozen Green Peas",
+     "brandName": "Safal",
+     "price": {
+      "mrp": 80,
+      "offerPrice": 72
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0067",
+   "parentProductId": "P0067",
+   "displayName": "Fresho Mushroom Button",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "mushrooms",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00671",
+     "skuId": "SKU00671",
+     "quantityDescription": "200 g",
+     "displayName": "Fresho Mushroom Button",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 55,
+      "offerPrice": 45
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0068",
+   "parentProductId": "P0068",
+   "displayName": "Fresho Drumstick",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "moringa",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00681",
+     "skuId": "SKU00681",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Drumstick",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0069",
+   "parentProductId": "P0069",
+   "displayName": "Fresho Pumpkin Yellow",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "kaddu",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00691",
+     "skuId": "SKU00691",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Pumpkin Yellow",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0070",
+   "parentProductId": "P0070",
+   "displayName": "Fresho Sweet Corn",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "corn cob",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00701",
+     "skuId": "SKU00701",
+     "quantityDescription": "2 pcs",
+     "displayName": "Fresho Sweet Corn",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 40,
+      "offerPrice": 34
+     },
+     "isInStockAndAvailable": true,
+     "grams": 400
+    }
+   ]
+  },
+  {
+   "productId": "P0071",
+   "parentProductId": "P0071",
+   "displayName": "Fresho Lemon",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "nimbu lime",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00711",
+     "skuId": "SKU00711",
+     "quantityDescription": "250 g",
+     "displayName": "Fresho Lemon",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 30,
+      "offerPrice": 25
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0072",
+   "parentProductId": "P0072",
+   "displayName": "Fresho Coconut Fresh",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "nariyal",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00721",
+     "skuId": "SKU00721",
+     "quantityDescription": "1 pc",
+     "displayName": "Fresho Coconut Fresh",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 45,
+      "offerPrice": 38
+     },
+     "isInStockAndAvailable": true,
+     "grams": 400
+    }
+   ]
+  },
+  {
+   "productId": "P0073",
+   "parentProductId": "P0073",
+   "displayName": "Fresho Grated Coconut",
+   "brand": "Fresho",
+   "category": "vegetables",
+   "tags": "coconut fresh",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00731",
+     "skuId": "SKU00731",
+     "quantityDescription": "200 g",
+     "displayName": "Fresho Grated Coconut",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 52
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0074",
+   "parentProductId": "P0074",
+   "displayName": "Fresho Banana Robusta",
+   "brand": "Fresho",
+   "category": "fruits",
+   "tags": "kela",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00741",
+     "skuId": "SKU00741",
+     "quantityDescription": "1 kg",
+     "displayName": "Fresho Banana Robusta",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 70,
+      "offerPrice": 58
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0075",
+   "parentProductId": "P0075",
+   "displayName": "Fresho Apple Shimla",
+   "brand": "Fresho",
+   "category": "fruits",
+   "tags": "seb",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00751",
+     "skuId": "SKU00751",
+     "quantityDescription": "4 pcs",
+     "displayName": "Fresho Apple Shimla",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 160,
+      "offerPrice": 135
+     },
+     "isInStockAndAvailable": true,
+     "grams": 600
+    }
+   ]
+  },
+  {
+   "productId": "P0076",
+   "parentProductId": "P0076",
+   "displayName": "Fresho Guava",
+   "brand": "Fresho",
+   "category": "fruits",
+   "tags": "amrood",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00761",
+     "skuId": "SKU00761",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Guava",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 50
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0077",
+   "parentProductId": "P0077",
+   "displayName": "Fresho Papaya",
+   "brand": "Fresho",
+   "category": "fruits",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00771",
+     "skuId": "SKU00771",
+     "quantityDescription": "1 pc",
+     "displayName": "Fresho Papaya",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 50
+     },
+     "isInStockAndAvailable": true,
+     "grams": 900
+    }
+   ]
+  },
+  {
+   "productId": "P0078",
+   "parentProductId": "P0078",
+   "displayName": "Fresho Pomegranate",
+   "brand": "Fresho",
+   "category": "fruits",
+   "tags": "anar",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00781",
+     "skuId": "SKU00781",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Pomegranate",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 140,
+      "offerPrice": 119
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0079",
+   "parentProductId": "P0079",
+   "displayName": "Fresho Orange Nagpur",
+   "brand": "Fresho",
+   "category": "fruits",
+   "tags": "santra",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00791",
+     "skuId": "SKU00791",
+     "quantityDescription": "1 kg",
+     "displayName": "Fresho Orange Nagpur",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 120,
+      "offerPrice": 99
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0080",
+   "parentProductId": "P0080",
+   "displayName": "Fortune Sunflower Oil",
+   "brand": "Fortune",
+   "category": "oils",
+   "tags": "refined cooking oil",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00801",
+     "skuId": "SKU00801",
+     "quantityDescription": "1 L",
+     "displayName": "Fortune Sunflower Oil",
+     "brandName": "Fortune",
+     "price": {
+      "mrp": 175,
+      "offerPrice": 155
+     },
+     "isInStockAndAvailable": true,
+     "grams": 910
+    }
+   ]
+  },
+  {
+   "productId": "P0081",
+   "parentProductId": "P0081",
+   "displayName": "Fresho Cold Pressed Groundnut Oil",
+   "brand": "Fresho",
+   "category": "oils",
+   "tags": "peanut oil",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00811",
+     "skuId": "SKU00811",
+     "quantityDescription": "1 L",
+     "displayName": "Fresho Cold Pressed Groundnut Oil",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 320,
+      "offerPrice": 279
+     },
+     "isInStockAndAvailable": true,
+     "grams": 910
+    }
+   ]
+  },
+  {
+   "productId": "P0082",
+   "parentProductId": "P0082",
+   "displayName": "Fortune Mustard Oil",
+   "brand": "Fortune",
+   "category": "oils",
+   "tags": "sarson kachi ghani",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00821",
+     "skuId": "SKU00821",
+     "quantityDescription": "1 L",
+     "displayName": "Fortune Mustard Oil",
+     "brandName": "Fortune",
+     "price": {
+      "mrp": 195,
+      "offerPrice": 175
+     },
+     "isInStockAndAvailable": true,
+     "grams": 910
+    }
+   ]
+  },
+  {
+   "productId": "P0083",
+   "parentProductId": "P0083",
+   "displayName": "Parachute Coconut Oil",
+   "brand": "Parachute",
+   "category": "oils",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00831",
+     "skuId": "SKU00831",
+     "quantityDescription": "500 ml",
+     "displayName": "Parachute Coconut Oil",
+     "brandName": "Parachute",
+     "price": {
+      "mrp": 160,
+      "offerPrice": 149
+     },
+     "isInStockAndAvailable": true,
+     "grams": 455
+    }
+   ]
+  },
+  {
+   "productId": "P0084",
+   "parentProductId": "P0084",
+   "displayName": "Figaro Olive Oil Pomace",
+   "brand": "Figaro",
+   "category": "oils",
+   "tags": "olive",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00841",
+     "skuId": "SKU00841",
+     "quantityDescription": "500 ml",
+     "displayName": "Figaro Olive Oil Pomace",
+     "brandName": "Figaro",
+     "price": {
+      "mrp": 520,
+      "offerPrice": 449
+     },
+     "isInStockAndAvailable": true,
+     "grams": 455
+    }
+   ]
+  },
+  {
+   "productId": "P0085",
+   "parentProductId": "P0085",
+   "displayName": "Everest Turmeric Powder",
+   "brand": "Everest",
+   "category": "spices",
+   "tags": "haldi",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00851",
+     "skuId": "SKU00851",
+     "quantityDescription": "100 g",
+     "displayName": "Everest Turmeric Powder",
+     "brandName": "Everest",
+     "price": {
+      "mrp": 40,
+      "offerPrice": 36
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0086",
+   "parentProductId": "P0086",
+   "displayName": "Everest Red Chilli Powder",
+   "brand": "Everest",
+   "category": "spices",
+   "tags": "lal mirch",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00861",
+     "skuId": "SKU00861",
+     "quantityDescription": "100 g",
+     "displayName": "Everest Red Chilli Powder",
+     "brandName": "Everest",
+     "price": {
+      "mrp": 50,
+      "offerPrice": 45
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0087",
+   "parentProductId": "P0087",
+   "displayName": "Everest Coriander Powder",
+   "brand": "Everest",
+   "category": "spices",
+   "tags": "dhania",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00871",
+     "skuId": "SKU00871",
+     "quantityDescription": "100 g",
+     "displayName": "Everest Coriander Powder",
+     "brandName": "Everest",
+     "price": {
+      "mrp": 38,
+      "offerPrice": 34
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0088",
+   "parentProductId": "P0088",
+   "displayName": "Everest Garam Masala",
+   "brand": "Everest",
+   "category": "spices",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00881",
+     "skuId": "SKU00881",
+     "quantityDescription": "100 g",
+     "displayName": "Everest Garam Masala",
+     "brandName": "Everest",
+     "price": {
+      "mrp": 85,
+      "offerPrice": 78
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0089",
+   "parentProductId": "P0089",
+   "displayName": "MTR Sambar Powder",
+   "brand": "MTR",
+   "category": "spices",
+   "tags": "sambhar masala",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00891",
+     "skuId": "SKU00891",
+     "quantityDescription": "100 g",
+     "displayName": "MTR Sambar Powder",
+     "brandName": "MTR",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 55
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0090",
+   "parentProductId": "P0090",
+   "displayName": "MTR Rasam Powder",
+   "brand": "MTR",
+   "category": "spices",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00901",
+     "skuId": "SKU00901",
+     "quantityDescription": "100 g",
+     "displayName": "MTR Rasam Powder",
+     "brandName": "MTR",
+     "price": {
+      "mrp": 55,
+      "offerPrice": 50
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0091",
+   "parentProductId": "P0091",
+   "displayName": "Fresho Cumin Seeds",
+   "brand": "Fresho",
+   "category": "spices",
+   "tags": "jeera",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00911",
+     "skuId": "SKU00911",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Cumin Seeds",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 65,
+      "offerPrice": 56
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0092",
+   "parentProductId": "P0092",
+   "displayName": "Fresho Mustard Seeds",
+   "brand": "Fresho",
+   "category": "spices",
+   "tags": "rai sasive",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00921",
+     "skuId": "SKU00921",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Mustard Seeds",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 25,
+      "offerPrice": 21
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0093",
+   "parentProductId": "P0093",
+   "displayName": "LG Hing",
+   "brand": "LG",
+   "category": "spices",
+   "tags": "asafoetida",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00931",
+     "skuId": "SKU00931",
+     "quantityDescription": "50 g",
+     "displayName": "LG Hing",
+     "brandName": "LG",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 90
+     },
+     "isInStockAndAvailable": true,
+     "grams": 50
+    }
+   ]
+  },
+  {
+   "productId": "P0094",
+   "parentProductId": "P0094",
+   "displayName": "Fresho Fenugreek Seeds",
+   "brand": "Fresho",
+   "category": "spices",
+   "tags": "methi dana",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00941",
+     "skuId": "SKU00941",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Fenugreek Seeds",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 25,
+      "offerPrice": 21
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0095",
+   "parentProductId": "P0095",
+   "displayName": "Fresho Black Pepper Whole",
+   "brand": "Fresho",
+   "category": "spices",
+   "tags": "kali mirch",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00951",
+     "skuId": "SKU00951",
+     "quantityDescription": "100 g",
+     "displayName": "Fresho Black Pepper Whole",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 110,
+      "offerPrice": 95
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0096",
+   "parentProductId": "P0096",
+   "displayName": "Fresho Tamarind",
+   "brand": "Fresho",
+   "category": "spices",
+   "tags": "imli hunase",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00961",
+     "skuId": "SKU00961",
+     "quantityDescription": "200 g",
+     "displayName": "Fresho Tamarind",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 52
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0097",
+   "parentProductId": "P0097",
+   "displayName": "Tata Iodised Salt",
+   "brand": "Tata",
+   "category": "spices",
+   "tags": "namak salt",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00971",
+     "skuId": "SKU00971",
+     "quantityDescription": "1 kg",
+     "displayName": "Tata Iodised Salt",
+     "brandName": "Tata",
+     "price": {
+      "mrp": 28,
+      "offerPrice": 28
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0098",
+   "parentProductId": "P0098",
+   "displayName": "Tata Rock Salt",
+   "brand": "Tata",
+   "category": "spices",
+   "tags": "sendha namak",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00981",
+     "skuId": "SKU00981",
+     "quantityDescription": "1 kg",
+     "displayName": "Tata Rock Salt",
+     "brandName": "Tata",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 55
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0099",
+   "parentProductId": "P0099",
+   "displayName": "Fresho Roasted Peanuts",
+   "brand": "Fresho",
+   "category": "nuts",
+   "tags": "groundnut moongphali",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN00991",
+     "skuId": "SKU00991",
+     "quantityDescription": "200 g",
+     "displayName": "Fresho Roasted Peanuts",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 52
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0100",
+   "parentProductId": "P0100",
+   "displayName": "Fresho Raw Peanuts",
+   "brand": "Fresho",
+   "category": "nuts",
+   "tags": "groundnut",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01001",
+     "skuId": "SKU01001",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Raw Peanuts",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 110,
+      "offerPrice": 95
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0101",
+   "parentProductId": "P0101",
+   "displayName": "Happilo Almonds",
+   "brand": "Happilo",
+   "category": "nuts",
+   "tags": "badam",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01011",
+     "skuId": "SKU01011",
+     "quantityDescription": "200 g",
+     "displayName": "Happilo Almonds",
+     "brandName": "Happilo",
+     "price": {
+      "mrp": 260,
+      "offerPrice": 219
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0102",
+   "parentProductId": "P0102",
+   "displayName": "Happilo Walnuts",
+   "brand": "Happilo",
+   "category": "nuts",
+   "tags": "akhrot",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01021",
+     "skuId": "SKU01021",
+     "quantityDescription": "200 g",
+     "displayName": "Happilo Walnuts",
+     "brandName": "Happilo",
+     "price": {
+      "mrp": 340,
+      "offerPrice": 289
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0103",
+   "parentProductId": "P0103",
+   "displayName": "True Elements Flax Seeds",
+   "brand": "True Elements",
+   "category": "nuts",
+   "tags": "alsi",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01031",
+     "skuId": "SKU01031",
+     "quantityDescription": "250 g",
+     "displayName": "True Elements Flax Seeds",
+     "brandName": "True Elements",
+     "price": {
+      "mrp": 120,
+      "offerPrice": 99
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0104",
+   "parentProductId": "P0104",
+   "displayName": "True Elements Chia Seeds",
+   "brand": "True Elements",
+   "category": "nuts",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01041",
+     "skuId": "SKU01041",
+     "quantityDescription": "250 g",
+     "displayName": "True Elements Chia Seeds",
+     "brandName": "True Elements",
+     "price": {
+      "mrp": 199,
+      "offerPrice": 169
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0105",
+   "parentProductId": "P0105",
+   "displayName": "Fresho Roasted Chana",
+   "brand": "Fresho",
+   "category": "nuts",
+   "tags": "bengal gram roasted snack",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01051",
+     "skuId": "SKU01051",
+     "quantityDescription": "500 g",
+     "displayName": "Fresho Roasted Chana",
+     "brandName": "Fresho",
+     "price": {
+      "mrp": 90,
+      "offerPrice": 79
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0106",
+   "parentProductId": "P0106",
+   "displayName": "Farmley Makhana",
+   "brand": "Farmley",
+   "category": "nuts",
+   "tags": "fox nut lotus seed snack",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01061",
+     "skuId": "SKU01061",
+     "quantityDescription": "100 g",
+     "displayName": "Farmley Makhana",
+     "brandName": "Farmley",
+     "price": {
+      "mrp": 150,
+      "offerPrice": 129
+     },
+     "isInStockAndAvailable": true,
+     "grams": 100
+    }
+   ]
+  },
+  {
+   "productId": "P0107",
+   "parentProductId": "P0107",
+   "displayName": "Madhur Sugar",
+   "brand": "Madhur",
+   "category": "sweeteners",
+   "tags": "white sugar cheeni",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01071",
+     "skuId": "SKU01071",
+     "quantityDescription": "1 kg",
+     "displayName": "Madhur Sugar",
+     "brandName": "Madhur",
+     "price": {
+      "mrp": 60,
+      "offerPrice": 55
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0108",
+   "parentProductId": "P0108",
+   "displayName": "24 Mantra Organic Organic Jaggery Powder",
+   "brand": "24 Mantra Organic",
+   "category": "sweeteners",
+   "tags": "gur gud",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01081",
+     "skuId": "SKU01081",
+     "quantityDescription": "500 g",
+     "displayName": "24 Mantra Organic Organic Jaggery Powder",
+     "brandName": "24 Mantra Organic",
+     "price": {
+      "mrp": 95,
+      "offerPrice": 85
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0109",
+   "parentProductId": "P0109",
+   "displayName": "Dabur Honey",
+   "brand": "Dabur",
+   "category": "sweeteners",
+   "tags": "",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01091",
+     "skuId": "SKU01091",
+     "quantityDescription": "250 g",
+     "displayName": "Dabur Honey",
+     "brandName": "Dabur",
+     "price": {
+      "mrp": 135,
+      "offerPrice": 119
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0110",
+   "parentProductId": "P0110",
+   "displayName": "Sugar Free Sugar Free Gold",
+   "brand": "Sugar Free",
+   "category": "sweeteners",
+   "tags": "sucralose sweetener",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01101",
+     "skuId": "SKU01101",
+     "quantityDescription": "100 pellets",
+     "displayName": "Sugar Free Sugar Free Gold",
+     "brandName": "Sugar Free",
+     "price": {
+      "mrp": 160,
+      "offerPrice": 149
+     },
+     "isInStockAndAvailable": true,
+     "grams": 10
+    }
+   ]
+  },
+  {
+   "productId": "P0111",
+   "parentProductId": "P0111",
+   "displayName": "Real Mixed Fruit Juice",
+   "brand": "Real",
+   "category": "beverages",
+   "tags": "juice fruit sweetened",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01111",
+     "skuId": "SKU01111",
+     "quantityDescription": "1 L",
+     "displayName": "Real Mixed Fruit Juice",
+     "brandName": "Real",
+     "price": {
+      "mrp": 130,
+      "offerPrice": 115
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0112",
+   "parentProductId": "P0112",
+   "displayName": "Raw Pressery Orange Juice No Added Sugar",
+   "brand": "Raw Pressery",
+   "category": "beverages",
+   "tags": "juice fruit",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01121",
+     "skuId": "SKU01121",
+     "quantityDescription": "1 L",
+     "displayName": "Raw Pressery Orange Juice No Added Sugar",
+     "brandName": "Raw Pressery",
+     "price": {
+      "mrp": 220,
+      "offerPrice": 199
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0113",
+   "parentProductId": "P0113",
+   "displayName": "McVitie's Digestive Biscuits",
+   "brand": "McVitie's",
+   "category": "snacks",
+   "tags": "biscuit",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01131",
+     "skuId": "SKU01131",
+     "quantityDescription": "250 g",
+     "displayName": "McVitie's Digestive Biscuits",
+     "brandName": "McVitie's",
+     "price": {
+      "mrp": 70,
+      "offerPrice": 63
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0114",
+   "parentProductId": "P0114",
+   "displayName": "McVitie's Sugar Free Digestive Biscuits",
+   "brand": "McVitie's",
+   "category": "snacks",
+   "tags": "biscuit no added sugar",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01141",
+     "skuId": "SKU01141",
+     "quantityDescription": "200 g",
+     "displayName": "McVitie's Sugar Free Digestive Biscuits",
+     "brandName": "McVitie's",
+     "price": {
+      "mrp": 85,
+      "offerPrice": 78
+     },
+     "isInStockAndAvailable": true,
+     "grams": 200
+    }
+   ]
+  },
+  {
+   "productId": "P0115",
+   "parentProductId": "P0115",
+   "displayName": "Tetley Green Tea",
+   "brand": "Tetley",
+   "category": "beverages",
+   "tags": "tea",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01151",
+     "skuId": "SKU01151",
+     "quantityDescription": "25 bags",
+     "displayName": "Tetley Green Tea",
+     "brandName": "Tetley",
+     "price": {
+      "mrp": 160,
+      "offerPrice": 140
+     },
+     "isInStockAndAvailable": true,
+     "grams": 50
+    }
+   ]
+  },
+  {
+   "productId": "P0116",
+   "parentProductId": "P0116",
+   "displayName": "Red Label Tea Powder",
+   "brand": "Red Label",
+   "category": "beverages",
+   "tags": "chai tea",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01161",
+     "skuId": "SKU01161",
+     "quantityDescription": "250 g",
+     "displayName": "Red Label Tea Powder",
+     "brandName": "Red Label",
+     "price": {
+      "mrp": 145,
+      "offerPrice": 135
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  },
+  {
+   "productId": "P0117",
+   "parentProductId": "P0117",
+   "displayName": "iD Fresh Idli Dosa Batter",
+   "brand": "iD Fresh",
+   "category": "ready",
+   "tags": "dosa idli batter",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01171",
+     "skuId": "SKU01171",
+     "quantityDescription": "1 kg",
+     "displayName": "iD Fresh Idli Dosa Batter",
+     "brandName": "iD Fresh",
+     "price": {
+      "mrp": 90,
+      "offerPrice": 85
+     },
+     "isInStockAndAvailable": true,
+     "grams": 1000
+    }
+   ]
+  },
+  {
+   "productId": "P0118",
+   "parentProductId": "P0118",
+   "displayName": "MTR Ragi Dosa Mix",
+   "brand": "MTR",
+   "category": "ready",
+   "tags": "finger millet instant",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01181",
+     "skuId": "SKU01181",
+     "quantityDescription": "500 g",
+     "displayName": "MTR Ragi Dosa Mix",
+     "brandName": "MTR",
+     "price": {
+      "mrp": 105,
+      "offerPrice": 95
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0119",
+   "parentProductId": "P0119",
+   "displayName": "Kissan Tomato Ketchup",
+   "brand": "Kissan",
+   "category": "ready",
+   "tags": "sauce",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01191",
+     "skuId": "SKU01191",
+     "quantityDescription": "500 g",
+     "displayName": "Kissan Tomato Ketchup",
+     "brandName": "Kissan",
+     "price": {
+      "mrp": 125,
+      "offerPrice": 115
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0120",
+   "parentProductId": "P0120",
+   "displayName": "Licious Chicken Breast Boneless",
+   "brand": "Licious",
+   "category": "meat",
+   "tags": "chicken",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01201",
+     "skuId": "SKU01201",
+     "quantityDescription": "450 g",
+     "displayName": "Licious Chicken Breast Boneless",
+     "brandName": "Licious",
+     "price": {
+      "mrp": 299,
+      "offerPrice": 269
+     },
+     "isInStockAndAvailable": true,
+     "grams": 450
+    }
+   ]
+  },
+  {
+   "productId": "P0121",
+   "parentProductId": "P0121",
+   "displayName": "Licious Chicken Curry Cut",
+   "brand": "Licious",
+   "category": "meat",
+   "tags": "chicken",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01211",
+     "skuId": "SKU01211",
+     "quantityDescription": "500 g",
+     "displayName": "Licious Chicken Curry Cut",
+     "brandName": "Licious",
+     "price": {
+      "mrp": 249,
+      "offerPrice": 225
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0122",
+   "parentProductId": "P0122",
+   "displayName": "Licious Rohu Fish Curry Cut",
+   "brand": "Licious",
+   "category": "meat",
+   "tags": "fish",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01221",
+     "skuId": "SKU01221",
+     "quantityDescription": "500 g",
+     "displayName": "Licious Rohu Fish Curry Cut",
+     "brandName": "Licious",
+     "price": {
+      "mrp": 299,
+      "offerPrice": 265
+     },
+     "isInStockAndAvailable": true,
+     "grams": 500
+    }
+   ]
+  },
+  {
+   "productId": "P0123",
+   "parentProductId": "P0123",
+   "displayName": "Licious Prawns Medium",
+   "brand": "Licious",
+   "category": "meat",
+   "tags": "shrimp",
+   "inStock": true,
+   "isAvail": true,
+   "variations": [
+    {
+     "spinId": "SPIN01231",
+     "skuId": "SKU01231",
+     "quantityDescription": "250 g",
+     "displayName": "Licious Prawns Medium",
+     "brandName": "Licious",
+     "price": {
+      "mrp": 349,
+      "offerPrice": 315
+     },
+     "isInStockAndAvailable": true,
+     "grams": 250
+    }
+   ]
+  }
+ ]
+}
