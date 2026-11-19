@@ -1,4 +1,7 @@
-import state  # noqa: F401
+import sys  # noqa: E401
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # app/ (for `state`)
+import state  # noqa: F401,E402
 import pandas as pd
 import streamlit as st
 
@@ -129,7 +132,7 @@ if saved:
     )
     store.save_profile(new_p)
     st.session_state.pop("pending_constraints", None)
-    st.session_state.profile_name = store._slug(new_p.name)
+    st.session_state.profile_name = store.slug(new_p.name)
     st.success(f"Saved. Daily calorie target: {kcal_target(new_p)} kcal.")
 else:
     st.metric("Daily calorie target", f"{kcal_target(p)} kcal",

@@ -6,14 +6,14 @@ from core.models import MealPlan, Profile, ProgressLog
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
-def _slug(name: str) -> str:
+def slug(name: str) -> str:
     return name.strip().lower().replace(" ", "_")
 
 
 def _path(kind: str, name: str) -> Path:
     d = DATA_DIR / kind
     d.mkdir(parents=True, exist_ok=True)
-    return d / f"{_slug(name)}.json"
+    return d / f"{slug(name)}.json"
 
 
 def save_profile(p: Profile) -> None:
