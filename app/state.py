@@ -60,3 +60,35 @@ def sidebar() -> None:
         st.session_state.profile_name = st.selectbox("Profile", names, index=names.index(current))
         st.caption(f"Cart: **{mode_label()}**")
         st.caption(f"Session `{session_id()}`")
+
+
+@st.cache_resource(show_spinner="Starting the stand-in Instamart store…")
+def ensure_standin() -> str | None:
+    """In stand-in mode, start the local MCP server if it isn't already running. Returns its URL."""
+    import socket
+    import subprocess
+    import time
+    from urllib.parse import urlparse
+    if os.getenv("INSTAMART_MODE", "standin") == "real":
+        return None
+    url = os.getenv("STANDIN_URL", "http://127.0.0.1:8765/mcp")
+    u = urlparse(url)
+
+    def up() -> bool:
+        with socket.socket() as s:
+            return s.connect_ex((u.hostname, u.port)) == 0
+    if not up():
+        subprocess.Popen([sys.executable, "-m", "standin_instamart.server"], cwd=ROOT,
+                         env={**os.environ, "STANDIN_PORT": str(u.port)},
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(50):
+            if up():
+                break
+            time.sleep(0.2)
+    return url
+
+
+def instamart_client():
+    from core.instamart import InstamartClient
+    ensure_standin()
+    return InstamartClient.from_env()

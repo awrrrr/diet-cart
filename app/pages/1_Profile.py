@@ -65,7 +65,7 @@ constraints = Constraints(**st.session_state["pending_constraints"]) if "pending
 
 st.markdown("**Hard rules** (enforced in code on every plan, recipe and cart)")
 edited = st.data_editor(
-    rules_df(constraints), num_rows="dynamic", use_container_width=True, key="rules_editor",
+    rules_df(constraints), num_rows="dynamic", width="stretch", key="rules_editor",
     column_config={
         "confirm": st.column_config.CheckboxColumn("Confirm", help="Tick to accept a ⚠️ unverified rule"),
         "verified": st.column_config.CheckboxColumn("Quote found", disabled=True),
