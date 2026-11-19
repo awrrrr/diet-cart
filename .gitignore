@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+data/nutrition/faiss/
+data/standin_cart.json
+data/.instamart_tokens.json
+data/profiles/*
+!data/profiles/demo.json
+data/plans/
+data/logs/*
+!data/logs/demo.json
+.ipynb_checkpoints/
