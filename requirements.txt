@@ -1,0 +1,16 @@
+streamlit
+langchain>=1.0
+langchain-openai
+langchain-google-genai
+langchain-community
+langgraph
+langchain-mcp-adapters
+mcp
+faiss-cpu
+langfuse>=3
+pypdf
+pandas
+python-dotenv
+fpdf2
+pytest
+pytest-asyncio
