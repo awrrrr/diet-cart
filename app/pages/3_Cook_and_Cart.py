@@ -20,8 +20,7 @@ st.info(DISCLAIMER)
 
 p = current_profile()
 if "selected_meal" not in st.session_state or p is None:
-    st.write("Pick a meal on the plan page and press **Cook it myself**.")
-    st.page_link("pages/2_Plan.py", label="Go to meal plan", icon="📅")
+    st.write("Open **Plan** in the sidebar, pick a meal and press **Cook it myself**.")
     st.stop()
 meal = PlannedMeal(**st.session_state.selected_meal)
 

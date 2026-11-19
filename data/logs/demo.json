@@ -1,0 +1,164 @@
+{
+  "weights": [
+    {
+      "day": "2026-10-24",
+      "weight_kg": 71.9,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-10-27",
+      "weight_kg": 71.7,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-10-30",
+      "weight_kg": 71.7,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-02",
+      "weight_kg": 71.3,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-05",
+      "weight_kg": 71.3,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-08",
+      "weight_kg": 71.1,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-11",
+      "weight_kg": 70.8,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-14",
+      "weight_kg": 70.8,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-17",
+      "weight_kg": 70.4,
+      "waist_cm": null
+    },
+    {
+      "day": "2026-11-20",
+      "weight_kg": 70.4,
+      "waist_cm": null
+    }
+  ],
+  "checkins": [
+    {
+      "day": "2026-10-24",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-25",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-26",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-27",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-28",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-29",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-30",
+      "status": "yes"
+    },
+    {
+      "day": "2026-10-31",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-01",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-02",
+      "status": "no"
+    },
+    {
+      "day": "2026-11-03",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-04",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-05",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-06",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-07",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-08",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-09",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-10",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-11",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-12",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-13",
+      "status": "partly"
+    },
+    {
+      "day": "2026-11-14",
+      "status": "partly"
+    },
+    {
+      "day": "2026-11-15",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-16",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-17",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-18",
+      "status": "yes"
+    },
+    {
+      "day": "2026-11-19",
+      "status": "yes"
+    }
+  ]
+}

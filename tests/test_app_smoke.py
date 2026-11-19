@@ -13,10 +13,12 @@ def isolated_data(tmp_path, monkeypatch):
     from core import store
     (tmp_path / "profiles").mkdir()
     shutil.copy(store.DATA_DIR / "profiles" / "demo.json", tmp_path / "profiles" / "demo.json")
+    (tmp_path / "logs").mkdir()
+    shutil.copy(store.DATA_DIR / "logs" / "demo.json", tmp_path / "logs" / "demo.json")
     monkeypatch.setattr(store, "DATA_DIR", tmp_path)
 
 
-@pytest.mark.parametrize("page", ["pages/1_Profile.py", "pages/2_Plan.py"])
+@pytest.mark.parametrize("page", ["Home.py", "pages/1_Profile.py", "pages/2_Plan.py", "pages/3_Cook_and_Cart.py", "pages/4_Progress.py"])
 def test_page_renders(page):
     at = AppTest.from_file(str(APP / page), default_timeout=30).run()
     assert not at.exception, at.exception
