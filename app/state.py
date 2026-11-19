@@ -17,6 +17,14 @@ DISCLAIMER = "This is not medical advice. Follow your doctor or dietitian; presc
 FAISS_DIR = ROOT / "data" / "nutrition" / "faiss"
 
 
+def is_new_upload(file_id: str, session) -> bool:
+    """True only the first time a given uploaded file is seen, so extraction runs once per upload."""
+    if session.get("extracted_upload_id") == file_id:
+        return False
+    session["extracted_upload_id"] = file_id
+    return True
+
+
 def session_id() -> str:
     if "session_id" not in st.session_state:
         st.session_state.session_id = uuid.uuid4().hex[:12]

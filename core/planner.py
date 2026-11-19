@@ -3,7 +3,7 @@ import json
 
 from langchain_core.prompts import ChatPromptTemplate, FewShotChatMessagePromptTemplate
 
-from core.checks import check_plan, find_exclusions
+from core.checks import check_plan, effective_constraints, find_exclusions
 from core.llm import get_llm, run_config
 from core.models import MealPlan, Profile
 from core.nutrition import NutritionIndex
@@ -71,7 +71,7 @@ def generate_plan(profile: Profile, index: NutritionIndex, catalogue: dict, days
                   session_id: str | None = None) -> tuple[MealPlan, list[str]]:
     query = f"{profile.diet_type} {' '.join(profile.cuisines)} {profile.goals_text}"
     candidates = [f.name for f in index.search(query, k=40)
-                  if not find_exclusions([f.name], profile.constraints)]
+                  if not find_exclusions([f.name], effective_constraints(profile))]
     inputs = {
         "days": days, "profile_summary": _summary(profile),
         "meal_slots": ", ".join(f"{s.name} {s.time}" for s in profile.meal_slots),

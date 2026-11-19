@@ -1,6 +1,7 @@
 """ReAct shopping agent (Unit IV): searches Instamart via MCP and PROPOSES a cart. It has no write tools.
 Its output is then filtered in code so only real, rule-compliant, searched products survive."""
 import json
+import uuid
 
 from langchain.agents import create_agent
 from langchain_core.tools import tool
@@ -23,6 +24,9 @@ def filter_proposal(raw: ProposedCart, seen: dict[str, Product], recipe: Recipe,
     for it in raw.items:
         prod = seen.get(it.product_id)
         if prod is None:
+            continue
+        if not prod.in_stock:
+            warnings.append(f"Removed {prod.name}: out of stock")
             continue
         broken = find_exclusions([prod.name], constraints)
         if broken:
@@ -65,7 +69,9 @@ async def propose_cart(recipe: Recipe, constraints: Constraints, client: Instama
     ingredients = "\n".join(f"- {i.name}: {i.grams:g} g ({i.display_qty})" for i in recipe.ingredients)
     message = (f"Recipe: {recipe.meal_name} (1 serving)\nIngredients:\n{ingredients}\n\n"
                f"HARD RULES:\n{format_rules_from(constraints)}\n\nPropose the cart.")
-    config = {**run_config("propose_cart", session_id), "configurable": {"thread_id": session_id},
+    # Fresh thread per proposal: `seen` is per call, so the agent must not reuse product IDs from an old thread.
+    thread_id = f"{session_id}:{uuid.uuid4().hex[:8]}"
+    config = {**run_config("propose_cart", session_id), "configurable": {"thread_id": thread_id},
               "recursion_limit": 60}
     result = await agent.ainvoke({"messages": [{"role": "user", "content": message}]}, config=config)
     return filter_proposal(result["structured_response"], seen, recipe, constraints)

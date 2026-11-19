@@ -9,7 +9,8 @@ from core import store
 from core.extraction import extract_constraints, report_to_text
 from core.models import Constraints, Habits, HardRule, MealSlot, Profile, SoftPref
 from core.targets import kcal_target
-from state import ROOT, current_profile, session_id, sidebar
+from pydantic import ValidationError  # noqa: E402
+from state import ROOT, current_profile, is_new_upload, session_id, sidebar
 
 st.set_page_config(page_title="Profile", page_icon="🧾", layout="wide")
 sidebar()
@@ -30,17 +31,21 @@ def rules_df(c: Constraints) -> pd.DataFrame:
                           "source_quote": r.source_quote} for r in c.hard], columns=RULE_COLS)
 
 
-def df_rules(df: pd.DataFrame) -> list[HardRule]:
-    rules = []
-    for row in df.to_dict("records"):
+def df_rules(df: pd.DataFrame) -> tuple[list[HardRule], list[int]]:
+    """Table rows -> rules. Returns (rules, numbers of incomplete rows that were not valid rules)."""
+    rules, bad = [], []
+    for n, row in enumerate(df.to_dict("records"), 1):
         if not row.get("kind"):
             continue
         clean = lambda v: None if v is None or (isinstance(v, float) and pd.isna(v)) or v == "" else v  # noqa: E731
-        rules.append(HardRule(kind=row["kind"], items=[s.strip() for s in str(row.get("items") or "").split(",") if s.strip()],
-                              nutrient=clean(row.get("nutrient")), op=clean(row.get("op")), value=clean(row.get("value")),
-                              scope=clean(row.get("scope")), source_quote=str(row.get("source_quote") or ""),
-                              verified=bool(row.get("verified")) or bool(row.get("confirm"))))
-    return rules
+        try:
+            rules.append(HardRule(kind=row["kind"], items=[s.strip() for s in str(row.get("items") or "").split(",") if s.strip()],
+                                  nutrient=clean(row.get("nutrient")), op=clean(row.get("op")), value=clean(row.get("value")),
+                                  scope=clean(row.get("scope")), source_quote=str(row.get("source_quote") or ""),
+                                  verified=bool(row.get("verified")) or bool(row.get("confirm"))))
+        except ValidationError:
+            bad.append(n)
+    return rules, bad
 
 
 # ---- Report upload & extraction ----
@@ -50,14 +55,19 @@ st.caption("Upload a PDF or photo. Dietary instructions are copied into rules wi
 col_a, col_b = st.columns([3, 1])
 upload = col_a.file_uploader("Report", type=["pdf", "png", "jpg", "jpeg"], label_visibility="collapsed")
 use_demo = col_b.button("Use demo prescription", disabled=p.name != "demo")
-if upload or use_demo:
-    data, fname = (upload.getvalue(), upload.name) if upload else \
+if use_demo or (upload and is_new_upload(upload.file_id, st.session_state)):   # extract once per upload
+    data, fname = (upload.getvalue(), upload.name) if (upload and not use_demo) else \
         ((ROOT / "data/reports/demo_prescription.pdf").read_bytes(), "demo_prescription.pdf")
-    with st.spinner("Reading the report and extracting rules…"):
-        text = report_to_text(data, fname)
-        extracted = extract_constraints(text, session_id=session_id())
+    try:
+        with st.spinner("Reading the report and extracting rules…"):
+            text = report_to_text(data, fname)
+            extracted = extract_constraints(text, session_id=session_id())
+    except Exception as e:
+        st.error(f"Couldn't read that report: {e}")
+        st.stop()
     st.session_state.pending_constraints = extracted.model_dump()
     st.session_state.pending_report = fname
+    st.session_state.pop("rules_editor", None)   # old row edits must not apply to the new rules
     st.success(f"Extracted {len(extracted.hard)} rules from {fname}. Review them below, then save.")
 
 constraints = Constraints(**st.session_state["pending_constraints"]) if "pending_constraints" in st.session_state \
@@ -116,8 +126,12 @@ with st.form("profile"):
     saved = st.form_submit_button("Save profile", type="primary", disabled=len(unconfirmed) > 0)
 
 split = lambda s: [x.strip() for x in s.split(",") if x.strip()]  # noqa: E731
+rules_from_table, bad_rows = df_rules(edited)
+if bad_rows:
+    st.error(f"Row(s) {', '.join(map(str, bad_rows))} are incomplete (a limit needs nutrient, op, value and scope; "
+             "an exclusion needs items) and won't be saved.")
 if saved:
-    new_c = Constraints(hard=df_rules(edited), soft=[SoftPref(text=t) for t in soft_text.splitlines() if t.strip()],
+    new_c = Constraints(hard=rules_from_table, soft=[SoftPref(text=t) for t in soft_text.splitlines() if t.strip()],
                         notes=[t for t in notes_text.splitlines() if t.strip()], kcal_target_from_report=report_kcal or None)
     new_p = Profile(
         name=name, age=age, sex=sex, height_cm=height, weight_kg=weight, goal_type=goal_type, weight_goal=weight_goal,

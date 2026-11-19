@@ -9,9 +9,15 @@ def excl(items):
     return Constraints(hard=[HardRule(kind="exclude", items=items, source_quote="q")])
 
 
+PROMPT_KEYS = {"dairy", "added_sugar", "fruit_juice", "refined_flour", "fried", "high_fibre", "red_meat", "alcohol", "gluten"}
+
+
 def test_category_keys_match_extraction_prompt():
-    assert set(CATEGORY_TERMS) == {"dairy", "added_sugar", "fruit_juice", "refined_flour", "fried",
-                                   "high_fibre", "red_meat", "alcohol", "gluten"}
+    from core.prompts import load_prompt_text
+    assert PROMPT_KEYS <= set(CATEGORY_TERMS)
+    assert set(CATEGORY_TERMS) - PROMPT_KEYS == {"meat_fish", "egg"}   # derived from diet type, not prompts
+    text = load_prompt_text("extraction.md")
+    assert all(k in text for k in PROMPT_KEYS)
 
 
 def test_category_dairy_matches_paneer_and_low_fat_milk():

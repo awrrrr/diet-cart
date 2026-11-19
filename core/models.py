@@ -2,7 +2,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 Nutrient = Literal["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "sugar_g", "sodium_mg"]
 
@@ -17,6 +17,14 @@ class HardRule(BaseModel):
     source_quote: str
     verified: bool = True              # False when quote not found in report text
 
+    @model_validator(mode="after")
+    def _complete(self):
+        if self.kind == "nutrient_limit" and None in (self.nutrient, self.op, self.value, self.scope):
+            raise ValueError("nutrient_limit needs nutrient, op, value and scope")
+        if self.kind == "exclude" and not [i for i in self.items if i.strip()]:
+            raise ValueError("exclude needs at least one item")
+        return self
+
 
 class SoftPref(BaseModel):
     text: str
@@ -28,6 +36,21 @@ class Constraints(BaseModel):
     soft: list[SoftPref] = []
     notes: list[str] = []
     kcal_target_from_report: int | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _incomplete_rules_to_notes(cls, data):
+        """An incomplete rule (from the LLM or a half-filled table row) becomes a note instead of breaking everything."""
+        if not isinstance(data, dict) or not data.get("hard"):
+            return data
+        hard, notes = [], list(data.get("notes") or [])
+        for raw in data["hard"]:
+            try:
+                hard.append(raw if isinstance(raw, HardRule) else HardRule.model_validate(raw))
+            except ValidationError:
+                quote = raw.get("source_quote", "") if isinstance(raw, dict) else ""
+                notes.append(f"Unclear rule (needs review): {quote}".strip())
+        return {**data, "hard": hard, "notes": notes}
 
 
 class Habits(BaseModel):

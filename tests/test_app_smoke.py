@@ -65,3 +65,25 @@ def test_cook_page_confirm_adds_to_cart_and_keeps_existing(standin_url, monkeypa
     next(b for b in at.button if b.label == "Yes, add to cart").click().run()
     assert not at.exception, at.exception
     assert {l.product_id for l in run_sync(client.get_cart("addr_home"))} == {onion.product_id, dal_products[0].product_id}
+    # the same proposal can't be added twice
+    assert not any(b.label == "Add to my Instamart cart" for b in at.button)
+
+
+def test_cook_page_shows_error_when_recipe_generation_fails(monkeypatch):
+    import core.recipes
+    import sys
+    sys.path.insert(0, str(APP))
+    import state
+    from core.models import IngredientAmount, PlannedMeal
+
+    def boom(*a, **k):
+        raise RuntimeError("rate limited")
+    monkeypatch.setattr(core.recipes, "generate_recipe", boom)
+    monkeypatch.setattr(state, "get_index", lambda: object())
+    at = AppTest.from_file(str(APP / "pages/3_Cook_and_Cart.py"), default_timeout=30)
+    at.session_state["selected_meal"] = PlannedMeal(slot="Lunch", time="13:00", name="Dal", description="d",
+        key_ingredients=[IngredientAmount(name="toor dal", grams=60)], est_kcal=300, est_protein_g=1,
+        est_carbs_g=1, est_fat_g=1).model_dump()
+    at.run()
+    assert not at.exception, at.exception
+    assert any("rate limited" in e.value for e in at.error)

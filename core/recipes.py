@@ -1,7 +1,7 @@
 """Recipe chain: planned meal -> Recipe; nutrition computed in code from the nutrition RAG; rule check + one revision."""
 from langchain_core.prompts import ChatPromptTemplate
 
-from core.checks import check_recipe
+from core.checks import check_recipe, effective_constraints
 from core.llm import get_llm, run_config
 from core.models import PlannedMeal, Profile, Recipe
 from core.nutrition import NutritionIndex, compute_nutrition
@@ -35,7 +35,7 @@ def generate_recipe(meal: PlannedMeal, profile: Profile, index: NutritionIndex, 
     def attempt() -> tuple[Recipe, list[str]]:
         r = chain.invoke(inputs, config=config)
         r = r.model_copy(update={"nutrition": compute_nutrition(r.ingredients, index, min_score=min_score)})
-        return r, check_recipe(r, profile.constraints)
+        return r, check_recipe(r, effective_constraints(profile), meals_per_day=len(profile.meal_slots) or 1)
 
     recipe, issues = attempt()
     if issues:

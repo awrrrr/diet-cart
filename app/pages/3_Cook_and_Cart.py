@@ -7,6 +7,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from core.cart import below_minimum, cart_total, merge_cart, push_cart  # noqa: E402
+from core.checks import effective_constraints  # noqa: E402
 from core.instamart import run_sync  # noqa: E402
 from core.models import CartLine, PlannedMeal, ProposedCart  # noqa: E402
 from core.recipes import generate_recipe  # noqa: E402
@@ -31,8 +32,12 @@ if st.session_state.get("recipe_for") != meal.name:
     except Exception as e:
         st.error(f"Can't load the nutrition database: {e}")
         st.stop()
-    with st.spinner(f"Writing the recipe for {meal.name}…"):
-        recipe, issues = generate_recipe(meal, p, index, session_id=session_id())
+    try:
+        with st.spinner(f"Writing the recipe for {meal.name}…"):
+            recipe, issues = generate_recipe(meal, p, index, session_id=session_id())
+    except Exception as e:
+        st.error(f"Couldn't write the recipe: {e}. Try again in a moment.")
+        st.stop()
     st.session_state.update(recipe=recipe.model_dump(), recipe_issues=issues, recipe_for=meal.name)
     st.session_state.pop("proposal", None)
 from core.models import Recipe  # noqa: E402
@@ -72,8 +77,13 @@ addr = st.selectbox("Deliver to", addrs, format_func=lambda a: f"{a['label']} �
 address_id = addr["address_id"]
 
 if st.button("Find ingredients on Instamart", type="primary"):
-    with st.spinner("The shopping agent is searching Instamart…"):
-        proposal = run_sync(propose_cart(recipe, p.constraints, client, address_id, session_id=session_id()))
+    try:
+        with st.spinner("The shopping agent is searching Instamart…"):
+            proposal = run_sync(propose_cart(recipe, effective_constraints(p), client, address_id,
+                                             session_id=session_id()))
+    except Exception as e:
+        st.error(f"The shopping agent couldn't finish: {e}. Try again.")
+        st.stop()
     st.session_state.proposal = proposal.model_dump()
     st.session_state.pop("pushed_cart", None)
 
@@ -91,7 +101,11 @@ if "proposal" in st.session_state:
 
     chosen = [item.model_copy(update={"quantity": int(row["qty"])})
               for item, row in zip(proposal.items, edited.to_dict("records")) if row["add"]]
-    existing = run_sync(client.get_cart(address_id))
+    try:
+        existing = run_sync(client.get_cart(address_id))
+    except Exception as e:
+        st.error(f"Can't read your Instamart cart: {e}")
+        st.stop()
     if existing:
         st.markdown("**Already in your cart (kept)**")
         st.dataframe(pd.DataFrame([{"product": l.name, "qty": l.quantity, "price ₹": l.price_inr} for l in existing]),
@@ -108,8 +122,13 @@ if "proposal" in st.session_state:
         st.caption("Nothing is ordered or paid. You review and pay in the Instamart app.")
         yes, no = st.columns(2)
         if yes.button("Yes, add to cart", type="primary"):
-            lines = run_sync(push_cart(client, address_id, existing, chosen))
+            try:
+                lines = run_sync(push_cart(client, address_id, existing, chosen))
+            except Exception as e:
+                st.error(f"Instamart didn't accept the cart update: {e}")
+                st.stop()
             st.session_state.pushed_cart = [l.model_dump() for l in lines]
+            st.session_state.pop("proposal", None)   # a proposal can only be added once
             st.session_state.confirming = False
             st.rerun()
         if no.button("Cancel"):
