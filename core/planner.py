@@ -32,7 +32,7 @@ Candidate foods (from the nutrition database, banned items already removed):
 {feedback}"""
 
 
-def _fmt_rules(profile: Profile) -> str:
+def format_rules(profile: Profile) -> str:
     lines = []
     for r in profile.constraints.hard:
         what = f"avoid {', '.join(r.items)}" if r.kind == "exclude" else f"{r.nutrient} {r.op} {r.value:g} per {r.scope}"
@@ -76,7 +76,7 @@ def generate_plan(profile: Profile, index: NutritionIndex, catalogue: dict, days
         "days": days, "profile_summary": _summary(profile),
         "meal_slots": ", ".join(f"{s.name} {s.time}" for s in profile.meal_slots),
         "kcal_target": kcal_target(profile), "budget": f"{profile.budget_per_day_inr:g}",
-        "hard_rules": _fmt_rules(profile),
+        "hard_rules": format_rules(profile),
         "soft_prefs": "\n".join(f"- {s.text}" for s in profile.constraints.soft) or "- none",
         "notes": "\n".join(f"- {n}" for n in profile.constraints.notes) or "- none",
         "candidates": ", ".join(candidates), "feedback": "",
