@@ -1,0 +1,14 @@
+[
+  {
+    "situation": "Type 2 diabetes, vegetarian, carbs <= 45 g per meal, no added sugar. Slot: Breakfast 08:00.",
+    "meal": "{\"slot\": \"Breakfast\", \"time\": \"08:00\", \"name\": \"Ragi dosa with peanut chutney\", \"description\": \"Finger millet is high in fibre and slows the sugar rise; peanut chutney adds protein and fat.\", \"key_ingredients\": [{\"name\": \"ragi flour\", \"grams\": 50}, {\"name\": \"urad dal\", \"grams\": 15}, {\"name\": \"peanuts\", \"grams\": 15}, {\"name\": \"onion\", \"grams\": 30}, {\"name\": \"sunflower oil\", \"grams\": 5}], \"est_kcal\": 330, \"est_protein_g\": 11, \"est_carbs_g\": 42, \"est_fat_g\": 13}"
+  },
+  {
+    "situation": "Muscle gain, eggetarian, 2400 kcal/day, gym 5 days a week. Slot: Dinner 20:30.",
+    "meal": "{\"slot\": \"Dinner\", \"time\": \"20:30\", \"name\": \"Egg bhurji with two phulkas and cucumber raita\", \"description\": \"High-protein dinner with whole-wheat carbs for recovery.\", \"key_ingredients\": [{\"name\": \"egg\", \"grams\": 150}, {\"name\": \"atta\", \"grams\": 60}, {\"name\": \"curd\", \"grams\": 100}, {\"name\": \"onion\", \"grams\": 40}, {\"name\": \"tomato\", \"grams\": 50}, {\"name\": \"sunflower oil\", \"grams\": 7}], \"est_kcal\": 640, \"est_protein_g\": 33, \"est_carbs_g\": 55, \"est_fat_g\": 30}"
+  },
+  {
+    "situation": "Crohn's disease in remission, low residue (exclude high_fibre), no dairy. Slot: Lunch 13:00.",
+    "meal": "{\"slot\": \"Lunch\", \"time\": \"13:00\", \"name\": \"Soft rice with moong dal and bottle gourd\", \"description\": \"White rice, split moong and peeled gourd are low in residue and easy to digest; no dairy.\", \"key_ingredients\": [{\"name\": \"rice\", \"grams\": 60}, {\"name\": \"moong dal\", \"grams\": 30}, {\"name\": \"bottle gourd\", \"grams\": 100}, {\"name\": \"sunflower oil\", \"grams\": 5}], \"est_kcal\": 380, \"est_protein_g\": 12, \"est_carbs_g\": 68, \"est_fat_g\": 6}"
+  }
+]

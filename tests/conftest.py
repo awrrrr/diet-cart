@@ -48,3 +48,20 @@ def standin_url(tmp_path):
     yield f"http://127.0.0.1:{port}/mcp"
     proc.terminate()
     proc.wait(timeout=5)
+
+
+SMALL_FOODS_CSV = """name,category,aliases,kcal,protein_g,carbs_g,fat_g,fibre_g,sugar_g,sodium_mg
+Paneer,dairy,,258,18.9,12.4,14.8,0,2.6,22
+"Ragi",cereal,ragi flour;finger millet,321,7.2,66.8,1.9,11.2,0.6,4
+"Red gram, dal",pulse,toor dal,331,21.7,55.2,1.6,9.1,2.1,18
+"Onion, big",veg,onion,48,1.5,8.9,0.2,2.5,4.5,4
+"""
+
+
+@pytest.fixture
+def small_index(tmp_path):
+    from langchain_core.embeddings import DeterministicFakeEmbedding
+    from core.nutrition import NutritionIndex
+    f = tmp_path / "foods.csv"
+    f.write_text(SMALL_FOODS_CSV)
+    return NutritionIndex.from_csv(f, DeterministicFakeEmbedding(size=32))
