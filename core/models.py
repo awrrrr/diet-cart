@@ -120,7 +120,8 @@ class Recipe(BaseModel):
 
 
 class Product(BaseModel):
-    product_id: str
+    product_id: str                    # Instamart spinId (the cart-level variant id)
+    sku_id: str = ""
     name: str
     pack: str
     pack_grams: float | None = None
@@ -129,14 +130,16 @@ class Product(BaseModel):
 
 
 class CartLine(BaseModel):
-    product_id: str
+    product_id: str                    # spinId
+    sku_id: str = ""
     name: str
     price_inr: float
     quantity: int
 
 
 class ProposedItem(BaseModel):
-    product_id: str
+    product_id: str                    # spinId
+    sku_id: str = ""
     name: str
     pack: str
     price_inr: float
