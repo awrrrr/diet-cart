@@ -12,3 +12,22 @@ cp .env.example .env   # add an API key (OpenAI or Gemini) and optional LangFuse
 
 ## Data sources
 - Nutrition: **Indian Food Composition Tables 2017** (ICMR–National Institute of Nutrition), via the open `nodef/ifct2017` dataset (`data/nutrition/source/`), converted by `scripts/build_nutrition_csv.py` (energy kJ→kcal, sodium g→mg). A dozen everyday items IFCT lacks (curd, honey, besan, oats, bread…) come from USDA FoodData Central / NIN values in `data/nutrition/source/supplement.csv`.
+
+## Run the app
+```bash
+.venv/bin/python scripts/build_nutrition_index.py     # once, needs the API key (embeddings)
+.venv/bin/python scripts/seed_demo_log.py             # optional: demo progress data relative to today
+.venv/bin/streamlit run app/Home.py
+```
+In stand-in mode (default) the app starts the local Instamart stand-in on port 8765 by itself. For real Instamart set `INSTAMART_MODE=real` (needs Swiggy Builders Club access; sign-in opens in your browser).
+
+Scripted end-to-end run (stand-in, needs API key): `.venv/bin/python scripts/demo_run.py`
+
+## Tests
+```bash
+.venv/bin/pytest            # offline: fake LLM + real stand-in server
+.venv/bin/pytest -m llm     # a few live tests, need an API key
+```
+
+## Safety
+The app never checks out or pays (those MCP tools are blocked), never replaces your existing cart (it merges), and never adds anything until you confirm. Prescription rules are enforced in code. Not medical advice.
