@@ -1,0 +1,14 @@
+"""Embed data/nutrition/foods.csv into a FAISS index at data/nutrition/faiss/ (needs an embeddings API key)."""
+from pathlib import Path
+
+from core.llm import get_embeddings
+from core.nutrition import NutritionIndex
+
+ROOT = Path(__file__).resolve().parent.parent / "data" / "nutrition"
+
+if __name__ == "__main__":
+    index = NutritionIndex.from_csv(ROOT / "foods.csv", get_embeddings())
+    index.save(ROOT / "faiss")
+    for q in ["moong dal", "toor dal", "poha", "paneer", "low fat curd", "methi"]:
+        r = index.lookup(q)
+        print(f"{q:14} -> {r.name if r else None}")
