@@ -28,3 +28,16 @@ def test_disallowed_tool_raises():
     client = InstamartClient(url="http://unused", auth=None)
     with pytest.raises(PermissionError):
         client._check_tool("checkout")
+
+
+def test_from_env_real_mode_uses_oauth(monkeypatch):
+    monkeypatch.setenv("INSTAMART_MODE", "real")
+    c = InstamartClient.from_env()
+    assert c.url == "https://mcp.swiggy.com/im" and c.auth is not None
+
+
+def test_from_env_defaults_to_standin(monkeypatch):
+    monkeypatch.delenv("INSTAMART_MODE", raising=False)
+    monkeypatch.delenv("STANDIN_URL", raising=False)
+    c = InstamartClient.from_env()
+    assert c.url == "http://127.0.0.1:8765/mcp" and c.auth is None
