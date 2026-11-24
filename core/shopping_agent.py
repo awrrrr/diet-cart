@@ -20,6 +20,7 @@ def filter_proposal(raw: ProposedCart, seen: dict[str, Product], recipe: Recipe,
     """Keep only products the agent actually saw in search results, with prices/names from those results;
     drop rule-breaking products; combine duplicates; list ingredients left without a product."""
     kept: dict[str, ProposedItem] = {}
+    banned: set[str] = set()   # ingredients whose product broke a rule: reported as a warning, not "not found"
     warnings = list(raw.warnings)
     for it in raw.items:
         prod = seen.get(it.product_id)
@@ -31,6 +32,7 @@ def filter_proposal(raw: ProposedCart, seen: dict[str, Product], recipe: Recipe,
         broken = find_exclusions([prod.name], constraints)
         if broken:
             warnings.append(f"Removed {prod.name}: {broken[0]}")
+            banned.add(it.for_ingredient.strip().lower())
             continue
         if it.product_id in kept:
             kept[it.product_id].quantity += max(1, it.quantity)
@@ -39,7 +41,7 @@ def filter_proposal(raw: ProposedCart, seen: dict[str, Product], recipe: Recipe,
                                            pack=prod.pack, price_inr=prod.price_inr, quantity=max(1, it.quantity),
                                            for_ingredient=it.for_ingredient, reason=it.reason)
     covered = {i.for_ingredient.strip().lower() for i in kept.values()}
-    unmatched = [i.name for i in recipe.ingredients if i.name.strip().lower() not in covered
+    unmatched = [i.name for i in recipe.ingredients if i.name.strip().lower() not in covered | banned
                  and i.name.strip().lower() != "water"]
     return ProposedCart(items=list(kept.values()), unmatched_ingredients=unmatched, warnings=warnings)
 

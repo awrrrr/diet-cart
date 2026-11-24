@@ -149,6 +149,14 @@ ADDRESSES = [
 ]
 
 
+def display_name(brand: str, name: str) -> str:
+    """'24 Mantra Organic' + 'Organic Jaggery Powder' -> '24 Mantra Organic Jaggery Powder' (no repeated word)."""
+    b, n = brand.split(), name.split()
+    if b and n and b[-1].lower() == n[0].lower():
+        n = n[1:]
+    return " ".join(b + n)
+
+
 def build() -> dict:
     products = []
     for i, (name, brand, cat, tags, packs) in enumerate(P, start=1):
@@ -157,11 +165,11 @@ def build() -> dict:
         for j, (pack, grams, mrp, offer) in enumerate(packs, start=1):
             variations.append({
                 "spinId": f"SPIN{i:04d}{j}", "skuId": f"SKU{i:04d}{j}", "quantityDescription": pack,
-                "displayName": f"{brand} {name}", "brandName": brand,
+                "displayName": display_name(brand, name), "brandName": brand,
                 "price": {"mrp": mrp, "offerPrice": offer}, "isInStockAndAvailable": True,
                 "grams": grams,  # stand-in only (used by the price table); stripped from API responses
             })
-        products.append({"productId": pid, "parentProductId": pid, "displayName": f"{brand} {name}",
+        products.append({"productId": pid, "parentProductId": pid, "displayName": display_name(brand, name),
                          "brand": brand, "category": cat, "tags": tags, "inStock": True, "isAvail": True,
                          "variations": variations})
     return {"addresses": ADDRESSES, "products": products}

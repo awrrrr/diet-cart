@@ -5,12 +5,12 @@ import state  # noqa: F401,E402
 
 from datetime import date, timedelta  # noqa: E402
 
-import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from core import store  # noqa: E402
 from core.models import Checkin, WeightEntry  # noqa: E402
 from core.progress import current_streak, upsert_checkin, upsert_weight  # noqa: E402
+from charts import weight_chart  # noqa: E402
 from state import current_profile, profile_name, sidebar  # noqa: E402
 
 st.set_page_config(page_title="Progress", page_icon="📈", layout="wide")
@@ -58,10 +58,9 @@ if show_weight:
             store.save_log(profile_name(), log)
             st.rerun()
     if log.weights:
-        df = pd.DataFrame([{"day": w.day, "weight (kg)": w.weight_kg} for w in log.weights]).set_index("day")
+        st.altair_chart(weight_chart(log.weights, p.target_weight_kg), width="stretch")
         if p.target_weight_kg:
-            df["target (kg)"] = p.target_weight_kg
-        st.line_chart(df)
+            st.caption(f"Dashed green line: goal {p.target_weight_kg:g} kg")
         first, last = log.weights[0].weight_kg, log.weights[-1].weight_kg
         a, b = st.columns(2)
         a.metric("Current", f"{last:.1f} kg", f"{last - first:+.1f} kg since {log.weights[0].day:%d %b}", delta_color="inverse")

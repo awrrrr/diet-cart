@@ -60,3 +60,11 @@ async def test_propose_cart_against_standin(standin_url):
     cart = await propose_cart(r, NO_SUGAR, InstamartClient(url=standin_url), "addr_home", session_id="t")
     assert len(cart.items) >= 3
     assert not any("jaggery" in i.name.lower() for i in cart.items)
+
+
+def test_rule_removed_ingredient_not_listed_as_not_found():
+    recipe = Recipe(meal_name="Dal", steps=["cook"], ingredients=[
+        RecipeIngredient(name=n, grams=5, display_qty="x") for n in ("toor dal", "jaggery")])
+    out = filter_proposal(ProposedCart(items=[item("S1", "toor dal"), item("S3", "jaggery")]), SEEN, recipe, NO_SUGAR)
+    assert out.unmatched_ingredients == []
+    assert any("Jaggery" in w for w in out.warnings)
