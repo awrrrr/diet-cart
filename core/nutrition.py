@@ -1,6 +1,7 @@
 """Nutrition RAG: FAISS index over a per-100g food composition table (IFCT 2017)."""
 import json
 import re
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -57,7 +58,8 @@ class NutritionIndex:
                 self._exact.setdefault(k, r)
 
     @classmethod
-    def from_csv(cls, path, embeddings) -> "NutritionIndex":
+    def from_csv(cls, path, embeddings, batch_size: int | None = None, pause_s: float = 0) -> "NutritionIndex":
+        """Embed every food. batch_size/pause_s keep under per-minute quotas (e.g. Gemini free tier)."""
         df = pd.read_csv(path)
         for col in ("aliases", "other_names"):
             df[col] = df[col].fillna("") if col in df else ""
@@ -65,7 +67,16 @@ class NutritionIndex:
                    for _, row in df.iterrows()]
         docs = [Document(page_content=f"{r.name}; {r.aliases}; {r.other_names} ({r.category})".replace(";;", ";"),
                          metadata=r.model_dump()) for r in records]
-        return cls(FAISS.from_documents(docs, embeddings), records)
+        size = batch_size or len(docs)
+        store = None
+        for start in range(0, len(docs), size):
+            batch = docs[start:start + size]
+            if store is None:
+                store = FAISS.from_documents(batch, embeddings)
+            else:
+                time.sleep(pause_s)
+                store.add_documents(batch)
+        return cls(store, records)
 
     def save(self, directory) -> None:
         directory = Path(directory)
@@ -79,7 +90,7 @@ class NutritionIndex:
         records = [FoodRecord(**r) for r in json.loads((directory / "records.json").read_text())]
         return cls(store, records)
 
-    def lookup(self, name: str, min_score: float = 0.75) -> FoodRecord | None:
+    def lookup(self, name: str, min_score: float = 0.5) -> FoodRecord | None:
         for cand in (name, name.split(" (")[0]):
             n = _norm(cand)
             hit = self._exact.get(n) or (self._exact.get(n[:-1]) if n.endswith("oe") else None)
@@ -95,7 +106,7 @@ class NutritionIndex:
 
 
 def compute_nutrition(ingredients: list[RecipeIngredient], index: NutritionIndex,
-                      min_score: float = 0.75) -> NutritionTotals:
+                      min_score: float = 0.5) -> NutritionTotals:
     totals = NutritionTotals()
     for ing in ingredients:
         rec = index.lookup(ing.name, min_score=min_score)

@@ -21,7 +21,7 @@ HARD RULES:
 
 
 def generate_recipe(meal: PlannedMeal, profile: Profile, index: NutritionIndex, llm=None,
-                    session_id: str | None = None, min_score: float = 0.75) -> tuple[Recipe, list[str]]:
+                    session_id: str | None = None, min_score: float = 0.5) -> tuple[Recipe, list[str]]:
     prompt = ChatPromptTemplate.from_messages([("system", load_prompt_text("recipe.md")), ("human", HUMAN)])
     chain = prompt | (llm or get_llm()).with_structured_output(Recipe)
     inputs = {

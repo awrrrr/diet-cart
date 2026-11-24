@@ -89,3 +89,14 @@ def test_extract_demo_prescription():
     assert any(r.kind == "nutrient_limit" and r.nutrient == "carbs_g" and r.value == 45 and r.scope == "meal"
                for r in c.hard)
     assert c.kcal_target_from_report == 1400
+
+
+def test_report_to_text_image_handles_list_content(monkeypatch):
+    from langchain_core.messages import AIMessage
+    import core.extraction as ex
+
+    class FakeVision:
+        def invoke(self, msgs, config=None):
+            return AIMessage(content=[{"type": "text", "text": "Avoid sugar."}])
+    monkeypatch.setattr(ex, "get_llm", lambda **kw: FakeVision())
+    assert report_to_text(b"\x89PNG", "rx.png") == "Avoid sugar."

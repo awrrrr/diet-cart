@@ -26,7 +26,7 @@ def report_to_text(data: bytes, filename: str) -> str:
             {"type": "text", "text": "Transcribe this medical document verbatim as plain text. Output only the text."},
             {"type": "image_url", "image_url": {"url": f"data:{IMAGE_TYPES[ext]};base64,{b64}"}},
         ]}
-        return get_llm(temperature=0).invoke([msg], config=run_config("transcribe_report")).content
+        return get_llm(temperature=0).invoke([msg], config=run_config("transcribe_report")).text
     raise ValueError(f"Unsupported report type: {filename} (use PDF, PNG or JPG)")
 
 

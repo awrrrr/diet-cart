@@ -10,7 +10,9 @@ from core.nutrition import NutritionIndex  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent / "data" / "nutrition"
 
 if __name__ == "__main__":
-    index = NutritionIndex.from_csv(ROOT / "foods.csv", get_embeddings())
+    # 90 foods per batch, one batch a minute: stays under the Gemini free tier's 100 embeddings/minute.
+    print("Embedding 554 foods in batches (about 7 minutes on the free tier)…", flush=True)
+    index = NutritionIndex.from_csv(ROOT / "foods.csv", get_embeddings(), batch_size=90, pause_s=62)
     index.save(ROOT / "faiss")
     for q in ["moong dal", "toor dal", "poha", "paneer", "low fat curd", "methi"]:
         r = index.lookup(q)

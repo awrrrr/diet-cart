@@ -82,3 +82,19 @@ def test_lookup_plural_es(tmp_path):
                  '"Tomato, ripe, local",veg,tomato,20,0.9,3.6,0.2,1.2,2.6,5\n')
     idx = NutritionIndex.from_csv(f, DeterministicFakeEmbedding(size=16))
     assert idx.lookup("Tomatoes").name == "Tomato, ripe, local"
+
+
+def test_from_csv_in_batches_embeds_everything(tmp_path):
+    f = tmp_path / "foods.csv"
+    f.write_text(CSV)
+    calls = []
+
+    class CountingEmbedding(DeterministicFakeEmbedding):
+        def embed_documents(self, texts):
+            calls.append(len(texts))
+            return super().embed_documents(texts)
+
+    idx = NutritionIndex.from_csv(f, CountingEmbedding(size=16), batch_size=2, pause_s=0)
+    assert calls == [2, 1]
+    assert idx.store.index.ntotal == 3
+    assert idx.lookup("paneer").name == "Paneer"
