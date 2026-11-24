@@ -1,8 +1,11 @@
 """Embed data/nutrition/foods.csv into a FAISS index at data/nutrition/faiss/ (needs an embeddings API key)."""
+import sys
 from pathlib import Path
 
-from core.llm import get_embeddings
-from core.nutrition import NutritionIndex
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # project root, so `core` imports work
+
+from core.llm import get_embeddings  # noqa: E402
+from core.nutrition import NutritionIndex  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent / "data" / "nutrition"
 
