@@ -13,3 +13,4 @@ data/plans/
 data/logs/*
 !data/logs/demo.json
 .ipynb_checkpoints/
+.DS_Store
