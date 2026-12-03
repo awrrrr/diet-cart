@@ -10,7 +10,7 @@ from core.extraction import extract_constraints, report_to_text
 from core.models import Constraints, Habits, HardRule, MealSlot, Profile, SoftPref
 from core.targets import kcal_target
 from pydantic import ValidationError  # noqa: E402
-from state import ROOT, current_profile, is_new_upload, session_id, sidebar
+from state import ROOT, current_profile, friendly_error, is_new_upload, session_id, sidebar
 
 st.set_page_config(page_title="Profile", page_icon="🧾", layout="wide")
 sidebar()
@@ -63,7 +63,7 @@ if use_demo or (upload and is_new_upload(upload.file_id, st.session_state)):   #
             text = report_to_text(data, fname)
             extracted = extract_constraints(text, session_id=session_id())
     except Exception as e:
-        st.error(f"Couldn't read that report: {e}")
+        st.error("Couldn't read that report. " + friendly_error(e))
         st.stop()
     st.session_state.pending_constraints = extracted.model_dump()
     st.session_state.pending_report = fname

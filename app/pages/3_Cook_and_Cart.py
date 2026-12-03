@@ -12,7 +12,7 @@ from core.instamart import run_sync  # noqa: E402
 from core.models import CartLine, PlannedMeal, ProposedCart  # noqa: E402
 from core.recipes import generate_recipe  # noqa: E402
 from core.shopping_agent import propose_cart  # noqa: E402
-from state import DISCLAIMER, current_profile, get_index, instamart_client, mode_label, session_id, sidebar  # noqa: E402
+from state import DISCLAIMER, current_profile, friendly_error, get_index, instamart_client, mode_label, session_id, sidebar  # noqa: E402
 
 st.set_page_config(page_title="Cook & cart", page_icon="🛒", layout="wide")
 sidebar()
@@ -36,7 +36,7 @@ if st.session_state.get("recipe_for") != meal.name:
         with st.spinner(f"Writing the recipe for {meal.name}…"):
             recipe, issues = generate_recipe(meal, p, index, session_id=session_id())
     except Exception as e:
-        st.error(f"Couldn't write the recipe: {e}. Try again in a moment.")
+        st.error("Couldn't write the recipe. " + friendly_error(e))
         st.stop()
     st.session_state.update(recipe=recipe.model_dump(), recipe_issues=issues, recipe_for=meal.name)
     st.session_state.pop("proposal", None)
@@ -82,7 +82,7 @@ if st.button("Find ingredients on Instamart", type="primary"):
             proposal = run_sync(propose_cart(recipe, effective_constraints(p), client, address_id,
                                              session_id=session_id()))
     except Exception as e:
-        st.error(f"The shopping agent couldn't finish: {e}. Try again.")
+        st.error("The shopping agent couldn't finish. " + friendly_error(e))
         st.stop()
     st.session_state.proposal = proposal.model_dump()
     st.session_state.pop("pushed_cart", None)

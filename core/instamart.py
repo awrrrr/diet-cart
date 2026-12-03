@@ -57,11 +57,21 @@ class InstamartError(RuntimeError):
     pass
 
 
+async def is_healthy(url: str, timeout_s: float = 5) -> bool:
+    """True only if an Instamart MCP server at `url` actually answers (not just listens)."""
+    try:
+        await InstamartClient(url, timeout_s=timeout_s).get_addresses()
+        return True
+    except Exception:
+        return False
+
+
 class InstamartClient:
-    def __init__(self, url: str, auth=None):
+    def __init__(self, url: str, auth=None, timeout_s: float = 30):
         self.url = url
         self.auth = auth
-        conn = {"url": url, "transport": "streamable_http"}
+        self.timeout_s = timeout_s
+        conn = {"url": url, "transport": "streamable_http", "timeout": timeout_s, "sse_read_timeout": timeout_s}
         if auth is not None:
             conn["auth"] = auth
         self._mcp = MultiServerMCPClient({"instamart": conn})
@@ -81,8 +91,24 @@ class InstamartClient:
 
     async def _call(self, name: str, args: dict) -> dict:
         self._check_tool(name)
+        try:
+            result = await asyncio.wait_for(self._raw_call(name, args), timeout=self.timeout_s)
+        except asyncio.TimeoutError:
+            raise InstamartError(f"{name}: Instamart did not answer within {self.timeout_s:g}s") from None
+        except InstamartError:
+            raise
+        except BaseException as e:  # connection refused, TaskGroup errors from the transport, etc.
+            if isinstance(e, (KeyboardInterrupt, SystemExit)):
+                raise
+            raise InstamartError(f"{name}: couldn't reach Instamart at {self.url} ({type(e).__name__})") from e
+        return self._unwrap(name, result)
+
+    async def _raw_call(self, name: str, args: dict):
         async with self._mcp.session("instamart") as session:
-            result = await session.call_tool(name, args)
+            return await session.call_tool(name, args)
+
+    @staticmethod
+    def _unwrap(name: str, result) -> dict:
         payload = result.structuredContent
         if payload is None:
             payload = json.loads(result.content[0].text) if result.content else {}

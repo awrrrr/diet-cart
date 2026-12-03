@@ -7,7 +7,7 @@ import streamlit as st
 from core import store
 from core.planner import generate_plan
 from core.targets import kcal_target
-from state import DISCLAIMER, current_profile, get_catalogue, get_index, profile_name, session_id, sidebar
+from state import DISCLAIMER, current_profile, friendly_error, get_catalogue, get_index, profile_name, session_id, sidebar
 
 st.set_page_config(page_title="Meal plan", page_icon="📅", layout="wide")
 sidebar()
@@ -29,8 +29,12 @@ if c2.button("Generate plan", type="primary"):
     except Exception as e:  # missing index or API key
         st.error(f"Can't load the nutrition database: {e}")
         st.stop()
-    with st.spinner(f"Planning {days} day(s)… (checking calories, budget and your rules)"):
-        plan, issues = generate_plan(p, index, get_catalogue(), days=days, session_id=session_id())
+    try:
+        with st.spinner(f"Planning {days} day(s)… (checking calories, budget and your rules)"):
+            plan, issues = generate_plan(p, index, get_catalogue(), days=days, session_id=session_id())
+    except Exception as e:
+        st.error(friendly_error(e))
+        st.stop()
     store.save_plan(profile_name(), plan)
     st.session_state.plan_issues = issues
 

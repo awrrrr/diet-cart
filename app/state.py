@@ -1,7 +1,11 @@
 """Shared Streamlit session helpers."""
 import os
+import socket
+import subprocess
 import sys
+import time
 import uuid
+from urllib.parse import urlparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +19,20 @@ from core.models import Profile  # noqa: E402
 
 DISCLAIMER = "This is not medical advice. Follow your doctor or dietitian; prescription rules always win."
 FAISS_DIR = ROOT / "data" / "nutrition" / "faiss"
+
+
+def friendly_error(e: Exception) -> str:
+    """Plain-language message for model/API failures, keeping the original detail."""
+    text = str(e)
+    if "503" in text or "UNAVAILABLE" in text or "overloaded" in text.lower():
+        hint = "The AI model is overloaded right now (Google's side, not this app). Wait a minute and press the button again."
+    elif "429" in text or "RESOURCE_EXHAUSTED" in text or "quota" in text.lower():
+        hint = "The free-tier limit for this minute was reached. Wait about a minute and press the button again."
+    elif "timed out" in text.lower() or "timeout" in text.lower():
+        hint = "The AI model took too long to answer. Press the button again."
+    else:
+        hint = "Something went wrong talking to the AI model."
+    return f"{hint}  \nDetails: {text[:300]}"
 
 
 def is_new_upload(file_id: str, session) -> bool:
@@ -70,29 +88,36 @@ def sidebar() -> None:
         st.caption(f"Session `{session_id()}`")
 
 
-@st.cache_resource(show_spinner="Starting the stand-in Instamart store…")
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
 def ensure_standin() -> str | None:
-    """In stand-in mode, start the local MCP server if it isn't already running. Returns its URL."""
-    import socket
-    import subprocess
-    import time
-    from urllib.parse import urlparse
+    """In stand-in mode, make sure a stand-in store is running AND answering. A store that listens but
+    doesn't answer (e.g. a process left over from days ago) is bypassed: a fresh one starts on a free port
+    and STANDIN_URL is pointed at it for the rest of this app process. Returns the URL in use."""
+    from core.instamart import is_healthy, run_sync
     if os.getenv("INSTAMART_MODE", "standin") == "real":
         return None
     url = os.getenv("STANDIN_URL", "http://127.0.0.1:8765/mcp")
-    u = urlparse(url)
-
-    def up() -> bool:
-        with socket.socket() as s:
-            return s.connect_ex((u.hostname, u.port)) == 0
-    if not up():
-        subprocess.Popen([sys.executable, "-m", "standin_instamart.server"], cwd=ROOT,
-                         env={**os.environ, "STANDIN_PORT": str(u.port)},
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(50):
-            if up():
-                break
-            time.sleep(0.2)
+    if run_sync(is_healthy(url, timeout_s=3)):
+        return url
+    port = urlparse(url).port
+    with socket.socket() as s:
+        port_taken = s.connect_ex(("127.0.0.1", port)) == 0
+    if port_taken:  # something is there but not answering: leave it, use a new port
+        port = _free_port()
+        url = f"http://127.0.0.1:{port}/mcp"
+    subprocess.Popen([sys.executable, "-m", "standin_instamart.server"], cwd=ROOT,
+                     env={**os.environ, "STANDIN_PORT": str(port)},
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        if run_sync(is_healthy(url, timeout_s=2)):
+            break
+        time.sleep(0.2)
+    os.environ["STANDIN_URL"] = url
     return url
 
 

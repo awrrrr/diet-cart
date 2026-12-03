@@ -23,6 +23,10 @@ In stand-in mode (default) the app starts the local Instamart stand-in on port 8
 
 Scripted end-to-end run (stand-in, needs API key): `.venv/bin/python scripts/demo_run.py`
 
+Health check before a demo (live AI, stops before writing to any cart): `.venv/bin/python scripts/check_pipeline.py [profile]`
+
+Free-tier tip: set `LLM_FALLBACK_MODELS` in `.env` so an overloaded (503) or out-of-quota (429) model hands over to the next one. Gemini's free tier allows only ~20 requests/day for `gemini-3.5-flash`; one full demo uses about that many.
+
 ## Tests
 ```bash
 .venv/bin/pytest            # offline: fake LLM + real stand-in server

@@ -87,3 +87,19 @@ def test_cook_page_shows_error_when_recipe_generation_fails(monkeypatch):
     at.run()
     assert not at.exception, at.exception
     assert any("rate limited" in e.value for e in at.error)
+
+
+def test_plan_page_shows_error_when_model_fails(monkeypatch):
+    import sys
+    import core.planner
+    sys.path.insert(0, str(APP))
+    import state
+
+    def overloaded(*a, **k):
+        raise RuntimeError("503 UNAVAILABLE: model is experiencing high demand")
+    monkeypatch.setattr(core.planner, "generate_plan", overloaded)
+    monkeypatch.setattr(state, "get_index", lambda: object())
+    at = AppTest.from_file(str(APP / "pages/2_Plan.py"), default_timeout=30).run()
+    next(b for b in at.button if b.label == "Generate plan").click().run()
+    assert not at.exception, at.exception
+    assert any("high demand" in e.value for e in at.error)

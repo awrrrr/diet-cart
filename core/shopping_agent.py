@@ -4,12 +4,13 @@ import json
 import uuid
 
 from langchain.agents import create_agent
+from langchain.agents.middleware import ModelFallbackMiddleware
 from langchain_core.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 
 from core.checks import find_exclusions
 from core.instamart import InstamartClient
-from core.llm import get_llm, run_config
+from core.llm import chat_models, run_config
 from core.models import Constraints, Product, ProposedCart, ProposedItem, Recipe
 from core.prompts import load_prompt_text
 
@@ -65,9 +66,13 @@ async def propose_cart(recipe: Recipe, constraints: Constraints, client: Instama
         lines = await client.get_cart(address_id)
         return json.dumps([{"product_id": l.product_id, "name": l.name, "quantity": l.quantity} for l in lines])
 
-    agent = create_agent(llm or get_llm(temperature=0), [search_products, get_cart],
-                         system_prompt=load_prompt_text("shopper.md"), response_format=ProposedCart,
-                         checkpointer=_checkpointer)
+    if llm is not None:
+        model, middleware = llm, ()
+    else:  # main model + fallbacks (overloaded / out-of-quota models hand over to the next one)
+        models = chat_models(temperature=0)
+        model, middleware = models[0], ((ModelFallbackMiddleware(*models[1:]),) if len(models) > 1 else ())
+    agent = create_agent(model, [search_products, get_cart], system_prompt=load_prompt_text("shopper.md"),
+                         response_format=ProposedCart, checkpointer=_checkpointer, middleware=middleware)
     ingredients = "\n".join(f"- {i.name}: {i.grams:g} g ({i.display_qty})" for i in recipe.ingredients)
     message = (f"Recipe: {recipe.meal_name} (1 serving)\nIngredients:\n{ingredients}\n\n"
                f"HARD RULES:\n{format_rules_from(constraints)}\n\nPropose the cart.")
