@@ -27,13 +27,28 @@ Profile + report PDF → **extraction chain** → Constraints (hard rules with q
 | V | LangFuse observability | `core/llm.run_config` attaches the LangFuse callback with a session id to every chain and agent run |
 
 ## 4. Prompt design
-For each prompt file: its goal, which of the five principles it uses, and one before/after improvement. Include the table from `notebooks/prompt_comparison.ipynb` (naive vs principled).
+For each prompt file: its goal, which of the five principles it uses, and one before/after improvement.
+
+Results from `notebooks/prompt_comparison.ipynb` (15 Dec 2026, `gemini-3.5-flash-lite`, 1-day plans, average of 3 runs each):
+
+| | Naive prompt | Principled prompt |
+|---|---|---|
+| Uses the patient's meal times | 0 of 3 runs | 3 of 3 runs |
+| Cost per day | Rs 188 | Rs 144 |
+| Calories (target 1400) | 1355 | 1343 |
+| Issues found by `check_plan` | 0 | 0 |
+| Meals over 45 g carbs (recomputed from IFCT) | 1.0 | 2.3 |
+| Highest-carb meal | 54 g | 60 g |
+| Tokens | 1,174 | 4,136 |
+| Time | 4 s | 10 s |
+
+Discussion: the principled prompt followed the patient's schedule and cost less, but it did worse on the carb limit even though it was told the limit. It claimed 44-45 g while the ingredients added up to more. Prompting shapes the answer; arithmetic needs code and real data. `check_plan` did not catch this because it does not check carb limits on plans; the recipe step does. Limits: three runs, one model, one patient.
 
 ## 5. Safety design (anti-goals and how code enforces them)
 - Never checks out: `core/instamart.ALLOWED_TOOLS` excludes checkout/payment tools; the stand-in doesn't implement them.
 - Never wipes the cart: `core/cart.merge_cart` + `push_cart` always read and merge first (tested).
 - Never adds without confirmation: the agent has no write tool; only the Confirm dialog calls `push_cart` (UI test).
-- Never relaxes a prescription: hard rules are checked in code on plans, recipes and products; unverified rules are highlighted and still enforced.
+- Never relaxes a prescription: banned foods are checked in code on plans, recipes and products; per-meal limits such as carbs are checked on recipes, using IFCT values (plans are not checked for them); unverified rules are highlighted and still enforced.
 - Never invents nutrition: IFCT values, with estimates labelled.
 
 ## 6. LangFuse evidence (screenshots)
