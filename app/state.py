@@ -79,11 +79,19 @@ def mode_label() -> str:
     return "Real Instamart" if os.getenv("INSTAMART_MODE", "standin") == "real" else "Stand-in store (demo)"
 
 
+def reset_profile_edits() -> None:
+    for key in ("creating_profile", "pending_constraints", "pending_report", "rules_editor", "slots"):
+        st.session_state.pop(key, None)
+
+
 def sidebar() -> None:
     with st.sidebar:
         names = store.list_profiles() or ["demo"]
         current = profile_name() if profile_name() in names else names[0]
-        st.session_state.profile_name = st.selectbox("Profile", names, index=names.index(current))
+        picked = st.selectbox("Profile", names, index=names.index(current))
+        if picked != current:   # switched: drop anything half-edited for the previous profile
+            reset_profile_edits()
+        st.session_state.profile_name = picked
         st.caption(f"Cart: **{mode_label()}**")
         st.caption(f"Session `{session_id()}`")
 

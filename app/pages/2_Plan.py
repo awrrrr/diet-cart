@@ -22,7 +22,7 @@ if p is None:
 st.caption(f"Target **{kcal_target(p)} kcal/day** · budget **₹{p.budget_per_day_inr:g}/day** · "
            f"{len(p.constraints.hard)} prescription rules · {p.diet_type}")
 c1, c2 = st.columns([1, 3])
-days = c1.slider("Days", 1, 7, 7)
+days = c1.slider("Days", 1, 7, 1)
 if c2.button("Generate plan", type="primary"):
     try:
         index = get_index()
@@ -30,8 +30,13 @@ if c2.button("Generate plan", type="primary"):
         st.error(f"Can't load the nutrition database: {e}")
         st.stop()
     try:
-        with st.spinner(f"Planning {days} day(s)… (checking calories, budget and your rules)"):
-            plan, issues = generate_plan(p, index, get_catalogue(), days=days, session_id=session_id())
+        bar = st.progress(0.0, text=f"Planning day 1 of {days}… (about 10-20 seconds per day)")
+        with st.spinner("Checking calories, budget and your rules"):
+            plan, issues = generate_plan(
+                p, index, get_catalogue(), days=days, session_id=session_id(),
+                on_day=lambda n, total: bar.progress(
+                    n / total, text=f"Planning day {n + 1} of {total}…" if n < total else "Done"))
+        bar.empty()
     except Exception as e:
         st.error(friendly_error(e))
         st.stop()

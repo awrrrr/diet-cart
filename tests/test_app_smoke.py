@@ -103,3 +103,8 @@ def test_plan_page_shows_error_when_model_fails(monkeypatch):
     next(b for b in at.button if b.label == "Generate plan").click().run()
     assert not at.exception, at.exception
     assert any("high demand" in e.value for e in at.error)
+
+
+def test_plan_page_defaults_to_one_day():
+    at = AppTest.from_file(str(APP / "pages/2_Plan.py"), default_timeout=30).run()
+    assert at.slider[0].value == 1

@@ -60,3 +60,21 @@ def test_generate_plan_demo():
     idx = NutritionIndex.load("data/nutrition/faiss", get_embeddings())
     result, issues = generate_plan(p, idx, CAT, days=2)
     assert all("kcal" in i for i in check_plan(result, p))
+
+
+def test_long_plan_is_generated_one_day_at_a_time(make_profile, small_index):
+    llm = FakeStructuredLLM([plan(700), plan(710), plan(690)])
+    done = []
+    result, issues = generate_plan(make_profile(kcal_target_override=1400), small_index, CAT, days=3, llm=llm,
+                                   on_day=lambda n, total: done.append((n, total)))
+    assert len(llm.calls) == 3 and issues == []
+    assert [d.day for d in result.days] == [1, 2, 3]
+    assert all("Plan 1 day(s)" in c.to_string() for c in llm.calls)
+    assert "Dal" in llm.calls[1].to_string().split("Already planned")[1]   # later days are told to vary
+    assert done == [(1, 3), (2, 3), (3, 3)]
+
+
+def test_issues_name_the_right_day(make_profile, small_index):
+    llm = FakeStructuredLLM([plan(700), plan(1500), plan(1500)])   # day 2 bad, and still bad after its revision
+    _, issues = generate_plan(make_profile(kcal_target_override=1400), small_index, CAT, days=2, llm=llm)
+    assert len(issues) == 1 and issues[0].startswith("Day 2")

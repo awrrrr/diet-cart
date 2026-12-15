@@ -10,7 +10,7 @@ from langchain.embeddings import init_embeddings
 
 load_dotenv()
 
-CALL_TIMEOUT_S = 90   # no single model call may hang the app longer than this
+CALL_TIMEOUT_S = 45   # no single model call may hang the app longer than this
 RETRIES_PER_MODEL = 1  # then move on to the next model instead of retrying for minutes
 
 

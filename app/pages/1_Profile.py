@@ -10,15 +10,25 @@ from core.extraction import extract_constraints, report_to_text
 from core.models import Constraints, Habits, HardRule, MealSlot, Profile, SoftPref
 from core.targets import kcal_target
 from pydantic import ValidationError  # noqa: E402
-from state import ROOT, current_profile, friendly_error, is_new_upload, session_id, sidebar
+from state import ROOT, current_profile, friendly_error, is_new_upload, reset_profile_edits, session_id, sidebar
 
 st.set_page_config(page_title="Profile", page_icon="🧾", layout="wide")
 sidebar()
 st.title("🧾 Profile & prescription")
 
-p = current_profile()
+if "flash" in st.session_state:
+    st.success(st.session_state.pop("flash"))
+if st.button("New profile", icon="➕", help="Start from a blank form"):
+    reset_profile_edits()
+    st.session_state.creating_profile = True
+creating = st.session_state.get("creating_profile", False)
+if creating:
+    st.info("New profile: fill in the form below, give it a name and press **Save profile**. "
+            "A prescription is optional.")
+
+p = None if creating else current_profile()
 if p is None:
-    p = Profile(name="new profile", age=30, sex="female", height_cm=160, weight_kg=60, goal_type="fitness",
+    p = Profile(name="", age=30, sex="female", height_cm=160, weight_kg=60, goal_type="fitness",
                 meal_slots=[MealSlot(name="Breakfast", time="08:00"), MealSlot(name="Lunch", time="13:00"),
                             MealSlot(name="Dinner", time="20:00")], budget_per_day_inr=300)
 
@@ -130,11 +140,15 @@ rules_from_table, bad_rows = df_rules(edited)
 if bad_rows:
     st.error(f"Row(s) {', '.join(map(str, bad_rows))} are incomplete (a limit needs nutrient, op, value and scope; "
              "an exclusion needs items) and won't be saved.")
-if saved:
+if saved and not name.strip():
+    st.error("Give the profile a name first.")
+elif saved and creating and store.slug(name) in store.list_profiles():
+    st.error(f"A profile called '{name}' already exists. Pick another name, or choose it in the sidebar to edit it.")
+elif saved:
     new_c = Constraints(hard=rules_from_table, soft=[SoftPref(text=t) for t in soft_text.splitlines() if t.strip()],
                         notes=[t for t in notes_text.splitlines() if t.strip()], kcal_target_from_report=report_kcal or None)
     new_p = Profile(
-        name=name, age=age, sex=sex, height_cm=height, weight_kg=weight, goal_type=goal_type, weight_goal=weight_goal,
+        name=name.strip(), age=age, sex=sex, height_cm=height, weight_kg=weight, goal_type=goal_type, weight_goal=weight_goal,
         target_weight_kg=target_w or None, goals_text=goals_text, diet_type=diet, cuisines=split(cuisines),
         dislikes=split(dislikes), allergies=split(allergies),
         habits=Habits(alcohol=alcohol, smoking=smoking, exercise_days_per_week=ex_days, eats_out_per_week=out_meals,
@@ -145,9 +159,10 @@ if saved:
                                                   if "pending_report" in st.session_state else []))),
     )
     store.save_profile(new_p)
-    st.session_state.pop("pending_constraints", None)
+    reset_profile_edits()
     st.session_state.profile_name = store.slug(new_p.name)
-    st.success(f"Saved. Daily calorie target: {kcal_target(new_p)} kcal.")
+    st.session_state.flash = f"Saved '{new_p.name}'. Daily calorie target: {kcal_target(new_p)} kcal. Next: open Plan."
+    st.rerun()   # redraw so the sidebar list shows and selects it
 else:
     st.metric("Daily calorie target", f"{kcal_target(p)} kcal",
               help="Override > prescription > Mifflin-St Jeor × activity, adjusted for your weight goal (min 1200).")

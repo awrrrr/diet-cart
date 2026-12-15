@@ -68,26 +68,40 @@ def apply_costs(plan: MealPlan, catalogue: dict) -> MealPlan:
 
 
 def generate_plan(profile: Profile, index: NutritionIndex, catalogue: dict, days: int = 7, llm=None,
-                  session_id: str | None = None) -> tuple[MealPlan, list[str]]:
+                  session_id: str | None = None, on_day=None) -> tuple[MealPlan, list[str]]:
+    """Plans one day per request: a whole week in one request is slow enough to time out.
+    Each day gets its own check and one revision. on_day(done, total) reports progress."""
     query = f"{profile.diet_type} {' '.join(profile.cuisines)} {profile.goals_text}"
     candidates = [f.name for f in index.search(query, k=40)
                   if not find_exclusions([f.name], effective_constraints(profile))]
-    inputs = {
-        "days": days, "profile_summary": _summary(profile),
+    base = {
+        "days": 1, "profile_summary": _summary(profile),
         "meal_slots": ", ".join(f"{s.name} {s.time}" for s in profile.meal_slots),
         "kcal_target": kcal_target(profile), "budget": f"{profile.budget_per_day_inr:g}",
         "hard_rules": format_rules(profile),
         "soft_prefs": "\n".join(f"- {s.text}" for s in profile.constraints.soft) or "- none",
         "notes": "\n".join(f"- {n}" for n in profile.constraints.notes) or "- none",
-        "candidates": ", ".join(candidates), "feedback": "",
+        "candidates": ", ".join(candidates),
     }
     chain = _prompt() | (llm or get_llm()).with_structured_output(MealPlan)
     config = run_config("generate_plan", session_id)
-    plan = apply_costs(chain.invoke(inputs, config=config), catalogue)
-    issues = check_plan(plan, profile)
-    if issues:
-        inputs["feedback"] = "\nYour previous plan had problems. Fix these problems and return the full plan again:\n" + \
-            "\n".join(f"- {i}" for i in issues)
-        plan = apply_costs(chain.invoke(inputs, config=config), catalogue)
-        issues = check_plan(plan, profile)
-    return plan, issues
+
+    def attempt(number: int, feedback: str) -> tuple[MealPlan, list[str]]:
+        one = chain.invoke({**base, "feedback": feedback}, config=config)
+        day = one.days[0].model_copy(update={"day": number})
+        one = apply_costs(one.model_copy(update={"days": [day]}), catalogue)
+        return one, check_plan(one, profile)
+
+    planned, all_issues = [], []
+    for number in range(1, days + 1):
+        eaten = [m.name for d in planned for m in d.meals]
+        vary = f"\nAlready planned for earlier days (choose different dishes): {', '.join(eaten)}" if eaten else ""
+        one, issues = attempt(number, vary)
+        if issues:
+            one, issues = attempt(number, vary + "\nYour previous plan had problems. Fix these problems and return "
+                                  "the full plan again:\n" + "\n".join(f"- {i}" for i in issues))
+        planned += one.days
+        all_issues += issues
+        if on_day:
+            on_day(number, days)
+    return MealPlan(days=planned), all_issues
