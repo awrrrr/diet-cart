@@ -3,7 +3,7 @@ Rules marked unverified are still enforced: the app never relaxes a rule on its 
 import re
 
 from core.models import Constraints, HardRule, MealPlan, Profile, Recipe
-from core.targets import kcal_target
+from core.targets import daily_kcal_limits, kcal_target
 
 # Keys must match the list in prompts/extraction.md.
 CATEGORY_TERMS: dict[str, list[str]] = {
@@ -100,7 +100,8 @@ def check_recipe(recipe: Recipe, c: Constraints, meals_per_day: int = 1) -> list
             if not ok:
                 v.append(f"{recipe.meal_name}: {r.nutrient} is {actual:g}, rule says {r.op} {r.value:g} per meal")
         elif r.op == "<=":
-            share = r.value / max(1, meals_per_day)
+            # Calories are balanced over the day by the plan (lunch > snack), so no equal split for kcal.
+            share = r.value if r.nutrient == "kcal" else r.value / max(1, meals_per_day)
             if actual > share:
                 v.append(f"{recipe.meal_name}: {r.nutrient} is {actual:g}, over this meal's share ({share:g}) "
                          f"of the {r.value:g}/day limit")
@@ -118,6 +119,8 @@ def check_plan(plan: MealPlan, profile: Profile) -> list[str]:
         kcal = sum(m.est_kcal for m in day.meals)
         if abs(kcal - target) > KCAL_TOLERANCE * target:
             v.append(f"Day {day.day}: about {kcal:.0f} kcal, target is {target} kcal (±10%)")
+        v += [f"Day {day.day}: about {kcal:.0f} kcal, over the prescribed limit of {limit:g} kcal/day"
+              for limit in daily_kcal_limits(profile) if kcal > limit]
         cost = sum(m.est_cost_inr for m in day.meals)
         if cost > profile.budget_per_day_inr:
             v.append(f"Day {day.day}: costs ₹{cost:.0f}, over the ₹{profile.budget_per_day_inr:.0f}/day budget")

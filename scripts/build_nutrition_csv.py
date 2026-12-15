@@ -78,6 +78,13 @@ def lang_aliases(lang: str) -> list[str]:
     return out
 
 
+def energy_kcal(r) -> float:
+    """IFCT energy is kJ. The open dataset leaves oils and fats at 0, so compute those from their macros."""
+    if r["enerc"] > 0:
+        return round(r["enerc"] / 4.184, 1)
+    return round(4 * r["protcnt"] + 4 * r["choavldf"] + 9 * r["fatce"], 1)
+
+
 def main() -> None:
     df = pd.read_csv(ROOT / "source" / "ifct2017_compositions.csv")
     rows = []
@@ -86,7 +93,7 @@ def main() -> None:
             "name": r["name"], "category": r["grup"],
             "aliases": COMMON_ALIASES.get(r["name"], ""),                        # exact-match names
             "other_names": ";".join(dict.fromkeys(lang_aliases(r["lang"]))),    # embedding text only
-            "kcal": round(r["enerc"] / 4.184, 1),          # IFCT energy is kJ
+            "kcal": energy_kcal(r),
             "protein_g": r["protcnt"], "carbs_g": r["choavldf"], "fat_g": r["fatce"],
             "fibre_g": r["fibtg"], "sugar_g": r["fsugar"],
             "sodium_mg": round(r["na"] * 1000, 1),         # IFCT sodium is g/100g
