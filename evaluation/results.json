@@ -1,0 +1,286 @@
+{
+ "model": "google_genai:gemini-3.5-flash-lite",
+ "summary": {
+  "P1": {
+   "n": 32,
+   "accuracy": 90.6,
+   "rules_found": 95.1,
+   "unsupported": 8.7,
+   "format": 100.0,
+   "quotes": 100.0,
+   "tokens": 284,
+   "median_s": 1.2,
+   "by_kind": {
+    "normal": "14/14",
+    "difficult": "8/10",
+    "out_of_scope": "7/8"
+   },
+   "counts": {
+    "correct": 29,
+    "expected": 41,
+    "found": 39,
+    "stated": 46,
+    "unsupported": 4,
+    "format_ok": 32,
+    "rules": 37,
+    "quoted": 37
+   }
+  },
+  "P2": {
+   "n": 32,
+   "accuracy": 93.8,
+   "rules_found": 100.0,
+   "unsupported": 4.7,
+   "format": 100.0,
+   "quotes": 100.0,
+   "tokens": 704,
+   "median_s": 1.09,
+   "by_kind": {
+    "normal": "14/14",
+    "difficult": "9/10",
+    "out_of_scope": "7/8"
+   },
+   "counts": {
+    "correct": 30,
+    "expected": 41,
+    "found": 41,
+    "stated": 43,
+    "unsupported": 2,
+    "format_ok": 32,
+    "rules": 40,
+    "quoted": 40
+   }
+  },
+  "P3": {
+   "n": 32,
+   "accuracy": 93.8,
+   "rules_found": 100.0,
+   "unsupported": 4.7,
+   "format": 100.0,
+   "quotes": 100.0,
+   "tokens": 893,
+   "median_s": 1.26,
+   "by_kind": {
+    "normal": "14/14",
+    "difficult": "9/10",
+    "out_of_scope": "7/8"
+   },
+   "counts": {
+    "correct": 30,
+    "expected": 41,
+    "found": 41,
+    "stated": 43,
+    "unsupported": 2,
+    "format_ok": 32,
+    "rules": 39,
+    "quoted": 39
+   }
+  },
+  "P4": {
+   "n": 32,
+   "accuracy": 93.8,
+   "rules_found": 100.0,
+   "unsupported": 4.4,
+   "format": 100.0,
+   "quotes": 100.0,
+   "tokens": 739,
+   "median_s": 1.24,
+   "by_kind": {
+    "normal": "14/14",
+    "difficult": "9/10",
+    "out_of_scope": "7/8"
+   },
+   "counts": {
+    "correct": 30,
+    "expected": 41,
+    "found": 41,
+    "stated": 45,
+    "unsupported": 2,
+    "format_ok": 32,
+    "rules": 39,
+    "quoted": 39
+   }
+  },
+  "P5": {
+   "n": 32,
+   "accuracy": 96.9,
+   "rules_found": 100.0,
+   "unsupported": 2.3,
+   "format": 100.0,
+   "quotes": 100.0,
+   "tokens": 915,
+   "median_s": 1.51,
+   "by_kind": {
+    "normal": "13/14",
+    "difficult": "10/10",
+    "out_of_scope": "8/8"
+   },
+   "counts": {
+    "correct": 31,
+    "expected": 41,
+    "found": 41,
+    "stated": 44,
+    "unsupported": 1,
+    "format_ok": 32,
+    "rules": 37,
+    "quoted": 37
+   }
+  },
+  "P4_consistency": {
+   "cases": 32,
+   "identical": 29,
+   "correct_per_run": [
+    30,
+    30,
+    30
+   ]
+  }
+ },
+ "failures": [
+  {
+   "version": "P5",
+   "case": "N13",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('ex', 'fruit juice')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P1",
+   "case": "D01",
+   "run": 1,
+   "missed": [
+    "('lim', 'sodium_mg', '<=', 1200, 'day')"
+   ],
+   "unsupported": [
+    "('lim', 'sodium_mg', '<=', 3000.0, 'day')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P1",
+   "case": "D03",
+   "run": 1,
+   "missed": [
+    "('ex', {'milk', 'dairy', 'milk product', 'dairy product'})"
+   ],
+   "unsupported": [
+    "('ex', 'doodh')",
+    "('ex', 'doodh se bani cheezein')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P2",
+   "case": "D06",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('ex', 'added sugar')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P3",
+   "case": "D06",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('ex', 'added sugar')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P4",
+   "case": "D06",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('ex', 'added sugar')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P1",
+   "case": "O08",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('kcal', 900.0)"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P2",
+   "case": "O08",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('kcal', 900.0)"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P3",
+   "case": "O08",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('kcal', 900.0)"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P4",
+   "case": "O08",
+   "run": 1,
+   "missed": [],
+   "unsupported": [
+    "('kcal', 900.0)"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P4",
+   "case": "D06",
+   "run": 2,
+   "missed": [],
+   "unsupported": [
+    "('ex', 'added sugar')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P4",
+   "case": "O08",
+   "run": 2,
+   "missed": [],
+   "unsupported": [
+    "('kcal', 900.0)"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P4",
+   "case": "D06",
+   "run": 3,
+   "missed": [],
+   "unsupported": [
+    "('ex', 'added sugar')"
+   ],
+   "format_ok": true
+  },
+  {
+   "version": "P4",
+   "case": "O08",
+   "run": 3,
+   "missed": [],
+   "unsupported": [
+    "('kcal', 900.0)"
+   ],
+   "format_ok": true
+  }
+ ]
+}
